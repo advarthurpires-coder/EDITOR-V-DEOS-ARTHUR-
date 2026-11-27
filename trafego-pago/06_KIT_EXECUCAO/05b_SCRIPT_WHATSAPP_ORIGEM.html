@@ -1,0 +1,62 @@
+<!--
+  SCRIPT DE ORIGEM DO WHATSAPP — Arthur Pires Nascimento Advocacia
+  Onde instalar: Elementor → Configurações do site → Código personalizado (Elementor Pro),
+  local "Fim do <body>", em TODAS as páginas.
+
+  Como marcar os botões: em cada botão de WhatsApp (Elementor → Avançado → Atributos),
+  adicione o atributo   data-wa-area|TRB   (ou CRM, PRV, GER).
+  O link do botão pode ficar como https://wa.me/5534999444659 — o script reescreve.
+
+  Resultado: o WhatsApp abre com a mensagem pronta terminando em (ref. X-AAA)
+    X   = A (anúncio Google: gclid/gbraid/wbraid ou utm_medium=cpc)
+          M (Perfil da Empresa: utm_medium=organico_perfil)
+          I (Instagram: utm_source=instagram)
+          O (veio de uma busca orgânica do Google)
+          S (site, direto ou outra origem)
+    AAA = TRB, CRM, PRV, GER
+  A origem fica guardada durante a visita (sessionStorage): se a pessoa navegar
+  por outras páginas antes de clicar, o código continua correto.
+-->
+<script>
+(function () {
+  var TEL = '5534999444659';
+  var MSG = {
+    TRB: 'Olá! Vi a página sobre direitos trabalhistas e quero falar com o escritório.',
+    CRM: 'Olá! Preciso falar com o plantão criminal.',
+    PRV: 'Olá! Vi a página sobre o INSS e quero falar com o escritório.',
+    GER: 'Olá! Vim pelo site do escritório.'
+  };
+
+  function detectarOrigem() {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('gclid') || p.get('gbraid') || p.get('wbraid') || p.get('utm_medium') === 'cpc') return 'A';
+    if (p.get('utm_medium') === 'organico_perfil') return 'M';
+    if (p.get('utm_source') === 'instagram') return 'I';
+    if (/(^|\.)google\./i.test(document.referrer.split('/')[2] || '')) return 'O';
+    return null;
+  }
+
+  var origem = 'S';
+  try {
+    var nova = detectarOrigem();
+    if (nova) sessionStorage.setItem('apn_origem', nova);
+    origem = sessionStorage.getItem('apn_origem') || 'S';
+  } catch (e) {
+    origem = detectarOrigem() || 'S';
+  }
+
+  function aplicar() {
+    var botoes = document.querySelectorAll('[data-wa-area]');
+    for (var i = 0; i < botoes.length; i++) {
+      var el = botoes[i];
+      var area = (el.getAttribute('data-wa-area') || 'GER').toUpperCase();
+      var texto = (MSG[area] || MSG.GER) + ' (ref. ' + origem + '-' + area + ')';
+      var link = el.tagName === 'A' ? el : el.querySelector('a');
+      if (link) link.setAttribute('href', 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(texto));
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicar);
+  else aplicar();
+})();
+</script>

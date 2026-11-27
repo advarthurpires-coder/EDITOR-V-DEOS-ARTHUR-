@@ -133,7 +133,7 @@ Correspondência: `[exata]` · `"frase"`. **Sem correspondência ampla.**
 | Orçamento | **R$ 40/mês → R$ 1,32/dia** |
 | Local | **Somente o município de Patrocínio** (presença). Decisão de 27/11/2026: o plantão criminal atende apenas Patrocínio. Quem está em Guimarânia, Cruzeiro da Fortaleza ou Serra do Salitre e tem um familiar detido em Patrocínio não verá o anúncio. Reavaliar só se o plantão ampliar |
 | **Programação** | **24 horas, 7 dias** (exceção autorizada: plantão real) |
-| Ajuste de lance por horário | **+30% das 19h às 7h e nos fins de semana** (quando os escritórios estão fechados e a concorrência de quem atende cai) |
+| Ajuste de lance por horário | **+30% das 19h às 7h e nos fins de semana, a partir do dia 31** (quando a campanha migra para CPC manual). Na fase de "Maximizar cliques" (dias 1–30) o Google **ignora** ajustes de lance por horário; até lá, o horário noturno é garantido só pela programação 24h |
 | **Ligação** | Recurso de ligação **24h** + botão "ligar" no topo da página. No criminal, **a ligação é a conversão principal** |
 | Página de destino | `/plantao-criminal-24h-patrocinio/` (curta: plantão, telefone, WhatsApp, OAB, endereço, o que fazer enquanto o advogado não chega) |
 | **Condição para ligar** | Escala de plantão definida, com tempo de resposta (meta: atender na hora ou retornar em ≤ 15 min). **Clique pago sem atendimento = verba jogada fora e frustração de quem precisa** |

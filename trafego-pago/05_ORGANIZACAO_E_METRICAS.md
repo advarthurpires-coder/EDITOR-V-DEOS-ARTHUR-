@@ -236,11 +236,14 @@ As metas são **hipóteses iniciais**, a recalibrar no dia 60 com dados reais.
 
 ## 5. Rotinas
 
-### 5.1 Diária (Marcela, 5 min, no fim do expediente)
-- Registrar na planilha **todos** os contatos novos do dia (código, origem, área, qualificado).
-- Atualizar o estágio dos contatos anteriores (agendou, compareceu, fechou).
+### 5.1 Contínua: sem planilha diária (decisão de 27/11/2026: a Marcela não tem tempo para o registro diário)
+- **Helena (automático):** lê o `(ref. X-AAA)` da primeira mensagem e grava como **etiqueta de origem** no JuriChat. Se não houver código, faz a pergunta "como nos conheceu?" e etiqueta a resposta.
+- **Marcela (1 clique por contato, dentro do atendimento que ela já faz):** troca a **etiqueta de estágio** no JuriChat: `qualificado` / `desqualificado-[motivo]` → `consulta agendada` → `compareceu`.
+- **Plantão criminal (quem atende):** manda uma mensagem a si mesmo ou ao grupo interno após cada ligação: "PLANTÃO – origem – qualificado S/N".
+- **Dr. Arthur:** marca `contrato` no JuriChat ao assinar.
+- **Consolidação:** na revisão semanal (5.2), o Dr. Arthur **exporta os contatos etiquetados do JuriChat** e cola na planilha de contatos (`05_PLANILHA_CONTATOS_MODELO.csv`). Isso soma cerca de 10 minutos à rotina semanal (total de cerca de 40 min).
 
-### 5.2 Semanal: 30 minutos (segunda-feira, 8h30; Dr. Arthur ou Otimiza)
+### 5.2 Semanal: 30 minutos + 10 de consolidação (segunda-feira, 8h30; **Dr. Arthur**, decisão de 27/11/2026)
 
 | Ordem | Min | Onde | O que olhar | Decisão |
 |:-:|:-:|---|---|---|
@@ -278,7 +281,16 @@ As metas são **hipóteses iniciais**, a recalibrar no dia 60 com dados reais.
 4. **Planilha de contatos + resumo mensal** (modelos em CSV, com fórmulas): é ela que produz o custo por contrato, sem dados pessoais (LGPD).
 5. **Gatilhos por valores acumulados** (15 cliques, R$ 60, dia 90), uma rotina semanal de 30 min com prioridade para os termos de pesquisa e marcos de 30, 60 e 90 dias.
 
-## 7. Decisões que dependem de você
+## 7-A. Decisões tomadas (27/11/2026)
+
+| # | Pergunta | Resposta | Efeito |
+|---|---|---|---|
+| 1 | Quem faz a rotina semanal? | **Dr. Arthur** | Rotina 5.2 com o Dr. Arthur. A Otimiza recebe só o resumo mensal |
+| 2 | A Helena etiqueta pelo código? | **Sim** | Origem registrada automaticamente (seção 2.4) |
+| 3 | A Marcela faz o registro diário de 5 min? | **Não** | Substituído por etiquetas de estágio no JuriChat + consolidação semanal pelo Dr. Arthur (5.1) |
+| 4 | Ok para a Fase 6? | **Sim** | Kit em `06_KIT_EXECUCAO/` |
+
+## 7. Decisões que dependiam de você (lista original)
 
 | # | Pergunta |
 |---|---|

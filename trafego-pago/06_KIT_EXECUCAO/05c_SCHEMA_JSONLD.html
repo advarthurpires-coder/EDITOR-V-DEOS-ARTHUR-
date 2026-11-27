@@ -1,0 +1,74 @@
+<!--
+  DADOS ESTRUTURADOS — Arthur Pires Nascimento Advocacia
+  1) BLOCO "LegalService": colar UMA vez, em todas as páginas (Elementor → Código personalizado → <head>).
+     Depois, no Yoast, manter a Organização com o mesmo nome (evita duas entidades diferentes).
+  2) BLOCO "FAQPage": um por página de área, com as MESMAS perguntas e respostas visíveis na página
+     (o Google exige que o FAQ do schema esteja visível). Abaixo, o modelo da página trabalhista.
+  Validar em: https://search.google.com/test/rich-results e https://validator.schema.org
+  Coordenadas tiradas do link do Perfil no Google usado no site (-18.9427791, -46.989711).
+  Acrescentar em "sameAs" o link do Perfil no Google e o do Jusbrasil quando estiverem ajustados.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "https://advarthurpires.com.br/#escritorio",
+  "name": "Arthur Pires Nascimento Advocacia",
+  "legalName": "Arthur Pires Nascimento Sociedade Individual de Advocacia",
+  "url": "https://advarthurpires.com.br/",
+  "telephone": "+55-34-99944-4659",
+  "email": "adv.arthurpires@gmail.com",
+  "description": "Escritório de advocacia em Patrocínio/MG com atendimento presencial e online em direito previdenciário, trabalhista, criminal, cível, consumidor e família. Plantão criminal 24 horas em Patrocínio.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Joaquim Otávio de Brito, 75 - Centro",
+    "addressLocality": "Patrocínio",
+    "addressRegion": "MG",
+    "postalCode": "38740-070",
+    "addressCountry": "BR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": -18.9427791, "longitude": -46.989711 },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "09:00", "closes": "17:30"
+  }],
+  "areaServed": [
+    {"@type":"City","name":"Patrocínio"},{"@type":"City","name":"Guimarânia"},
+    {"@type":"City","name":"Cruzeiro da Fortaleza"},{"@type":"City","name":"Serra do Salitre"},
+    {"@type":"City","name":"Iraí de Minas"},{"@type":"City","name":"Monte Carmelo"},
+    {"@type":"City","name":"Coromandel"},{"@type":"City","name":"Abadia dos Dourados"},
+    {"@type":"City","name":"Douradoquara"}
+  ],
+  "knowsAbout": ["Direito Previdenciário","Aposentadoria rural","BPC/LOAS","Auxílio por incapacidade","Direito do Trabalho","Direito Penal","Direito do Consumidor","Direito de Família e Sucessões"],
+  "employee": [
+    {"@type":"Person","name":"Arthur Pires Nascimento","jobTitle":"Advogado","identifier":"OAB/MG 212.111"},
+    {"@type":"Person","name":"Janaína Heloísa de Souza Santos","jobTitle":"Advogada","identifier":"OAB/MG 221.239"}
+  ],
+  "sameAs": [
+    "https://www.instagram.com/adv.arthurpiresnascimento/"
+  ]
+}
+</script>
+
+<!-- FAQPage — página /advogado-trabalhista-patrocinio/ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Qual é o prazo para entrar com uma ação trabalhista?",
+     "acceptedAnswer":{"@type":"Answer","text":"Até 2 anos depois que o contrato terminou, para cobrar direitos dos últimos 5 anos (Constituição Federal, art. 7º, XXIX)."}},
+    {"@type":"Question","name":"Em quanto tempo a empresa tem de pagar o acerto?",
+     "acceptedAnswer":{"@type":"Answer","text":"Em até 10 dias contados do fim do contrato (CLT, art. 477, § 6º). O atraso pode gerar multa a favor do trabalhador."}},
+    {"@type":"Question","name":"Trabalhei sem carteira assinada. Tenho direitos?",
+     "acceptedAnswer":{"@type":"Answer","text":"Se havia trabalho com horário, subordinação, pagamento e pessoalidade, a lei pode reconhecer o vínculo de emprego (CLT, arts. 2º e 3º), mesmo sem registro. Cada situação precisa ser analisada."}},
+    {"@type":"Question","name":"A empresa vai ficar sabendo que procurei um advogado?",
+     "acceptedAnswer":{"@type":"Answer","text":"Não. A conversa com o advogado é protegida pelo sigilo profissional."}},
+    {"@type":"Question","name":"Quais cidades são atendidas pela Vara do Trabalho de Patrocínio?",
+     "acceptedAnswer":{"@type":"Answer","text":"Patrocínio, Abadia dos Dourados, Coromandel, Cruzeiro da Fortaleza, Douradoquara, Guimarânia, Iraí de Minas, Monte Carmelo e Serra do Salitre. O atendimento do escritório também pode ser online."}},
+    {"@type":"Question","name":"Preciso ir ao escritório?",
+     "acceptedAnswer":{"@type":"Answer","text":"Não necessariamente. O primeiro contato pode ser pelo WhatsApp, e a conversa com o advogado pode ser presencial ou por vídeo."}}
+  ]
+}
+</script>
