@@ -1,0 +1,7 @@
+mes,campanha,investimento_rs,impressoes,cliques,ctr_pct,cpc_medio_rs,conversoes_ads,conversas_planilha,qualificadas,consultas,contratos,honorarios_contratados_rs,custo_por_conversa_rs,custo_por_consulta_rs,custo_por_contrato_rs,teto_custo_contrato_rs,roi_pct,gatilho_acionado,decisao_do_mes
+2027-01,GADS_TRAB_BUSCA_ANELB_202612,,,,=E2/D2*100,=C2/E2,,,,,,,=C2/I2,=C2/K2,=C2/L2,300,=(M2-C2)/C2*100,,
+2027-01,GADS_CRIM_BUSCA_PTC_202612,,,,=E3/D3*100,=C3/E3,,,,,,,=C3/I3,=C3/K3,=C3/L3,225,=(M3-C3)/C3*100,,
+2027-01,ORGANICO_PERFIL_GOOGLE,0,,,,,,,,,,,,,,,,,
+2027-01,ORGANICO_SITE,0,,,,,,,,,,,,,,,,,
+2027-01,INSTAGRAM,0,,,,,,,,,,,,,,,,,
+2027-01,INDICACAO,0,,,,,,,,,,,,,,,,,

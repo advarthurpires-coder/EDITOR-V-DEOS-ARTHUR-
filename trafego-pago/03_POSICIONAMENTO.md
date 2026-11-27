@@ -6,7 +6,7 @@ Data: 27/11/2026 · Documento 03 de 07 · Verba de mídia: **R$ 100/mês** (deci
 > **Recomendação:**
 > 1. **Área 1, paga: Trabalhista do empregado** (Anel B, 9 municípios da Vara do Trabalho), já em dezembro, aproveitando o pico de dispensas de fim de ano.
 > 2. **Área 2: Previdenciário, começando pela Camada 0 (grátis).** O primeiro passo é a página de aposentadoria rural e de benefício negado, com o Perfil no Google e GEO. A área entra no pago em março, quando o pico trabalhista passar, ou antes se a verba subir.
-> 3. **Teste: Criminal com plantão 24h** (Anel A), com teto de R$ 40/mês. Só gasta quando alguém busca, e um único contrato paga o ano.
+> 3. **Teste: Criminal com plantão 24h** (somente Patrocínio, conforme decisão de 27/11/2026), com teto de R$ 40/mês. Só gasta quando alguém busca, e um único contrato paga o ano.
 >
 > Isso **confirma em parte** a sua hipótese (previdenciário e trabalhista primeiro, criminal como teste). O que muda é **o previdenciário entrar pelo orgânico antes do pago**, porque é onde a concorrência online é mais forte e o caixa demora mais.
 
@@ -113,7 +113,7 @@ Fidelidade ao arquétipo:
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **Trabalhista: empregado (Anel B)** | 3 | 4 | 4 | 3 | 4 | 4 | **3,65** |
 | **Previdenciário: aposentadoria rural / híbrida (Anel A)** | 5 | 2 | 4 | 2 | 4 | 4 | **3,60** |
-| **Criminal: plantão 24h (Anel A)** | 4 | 2 | 4 | 5 | 3 | 3 | **3,55** |
+| **Criminal: plantão 24h (Patrocínio)** | 4 | 2 | 4 | 5 | 3 | 3 | **3,55** |
 | Previdenciário: incapacidade negada | 4 | 4 | 2 | 2 | 3 | 4 | 3,15 |
 | Família / inventário | 3 | 3 | 3 | 3 | 3 | 4 | 3,15 |
 | Previdenciário: BPC/LOAS | 3 | 4 | 2 | 2 | 3 | 2 | 2,65 |
@@ -137,7 +137,7 @@ Fidelidade ao arquétipo:
 |---|---|---|---|---|---|
 | **1** | **Trabalhista (empregado)**, Anel B | Google Ads Pesquisa | **R$ 60/mês** | Maior nota, pico sazonal agora, CPC mais baixo: mais dado por real | Assim que o checklist da Fase 1 estiver cumprido (ideal: até o início de janeiro) |
 | **2** | **Previdenciário (rural + benefício negado)**, Anel A | **Camada 0 primeiro** (página, Perfil no Google, avaliações, GEO, diretórios) → Google Ads depois | R$ 0 agora; recebe os R$ 60 do trabalhista a partir de **março** (rodízio) | É o pilar mais forte do escritório, mas o pago genérico é o mais disputado e o retorno é lento. O orgânico local tem espaço (nenhuma página rural local) | Página e Perfil já; pago em março ou com verba ≥ R$ 300 |
-| **Teste** | **Criminal: plantão 24h**, Anel A | Google Ads Pesquisa, 24h, com extensão de ligação | **R$ 40/mês** (teto) | Lacuna clara, caixa imediato, um contrato paga o ano | Junto com o trabalhista |
+| **Teste** | **Criminal: plantão 24h**, somente Patrocínio | Google Ads Pesquisa, 24h, com extensão de ligação | **R$ 40/mês** (teto) | Lacuna clara, caixa imediato, um contrato paga o ano | Junto com o trabalhista |
 
 > **Por que não colocar os R$ 100 todos em uma área só?** O criminal tem tão pouco volume que, sozinho, provavelmente **não gastaria os R$ 100**. Separado com teto de R$ 40, ele fica "de prontidão" sem tirar fôlego do trabalhista. A forma técnica (orçamento compartilhado ou separado) é definida na Fase 4.
 

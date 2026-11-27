@@ -87,7 +87,7 @@ As IAs com busca na web (ChatGPT, Gemini, Perplexity, Copilot) montam respostas 
 | Redes | **Desmarcar "Parceiros de pesquisa" e "Rede de Display"** | Com R$ 100, cada real tem de ir para a busca do Google. Display é publicidade ativa |
 | Performance Max / Demand Gen / vídeo | **Não usar** | PMax mistura Display e YouTube (anúncio em vídeo é vedado pelo Anexo Único) e não deixa controlar onde aparece |
 | **Recursos criados automaticamente**, AI Max, expansão de URL final, personalização de texto | **Desativar** (se a conta oferecer) | O Google gera títulos sozinho e pode criar frases que violam o Provimento ("Consulta grátis", "Resolva já"). **Todo texto precisa ser aprovado por um humano** |
-| Local | Anel B (trabalhista) / Anel A (criminal), por município | Fase 2 |
+| Local | Anel B (trabalhista) / somente Patrocínio (criminal), por município | Fase 2 |
 | **Opção de local** | **"Presença: pessoas que estão ou costumam estar nos seus locais"** (e não "interesse") | Evita pagar clique de quem mora em outro estado e pesquisou "Patrocínio" |
 | Idioma | Português | — |
 | Dispositivo | Todos; revisar após 30 dias | O público é majoritariamente de celular |
@@ -126,12 +126,12 @@ Correspondência: `[exata]` · `"frase"`. **Sem correspondência ampla.**
 
 > Por que não "rescisão", "direitos trabalhistas" ou "FGTS" sozinhos: são buscas **informativas** (a pessoa quer ler ou calcular), não de contratação. Com R$ 60 elas consumiriam a verba. Podem entrar com verba maior, num grupo de lance baixo.
 
-### 1.4 Campanha 2 (teste) — `GADS_CRIM_BUSCA_ANELA_202612`
+### 1.4 Campanha 2 (teste) — `GADS_CRIM_BUSCA_PTC_202612`
 
 | Item | Configuração |
 |---|---|
 | Orçamento | **R$ 40/mês → R$ 1,32/dia** |
-| Local | Patrocínio, Guimarânia, Cruzeiro da Fortaleza, Serra do Salitre (presença). **Consideração:** incluir Monte Carmelo e Coromandel se o plantão atender flagrantes nessas comarcas |
+| Local | **Somente o município de Patrocínio** (presença). Decisão de 27/11/2026: o plantão criminal atende apenas Patrocínio. Quem está em Guimarânia, Cruzeiro da Fortaleza ou Serra do Salitre e tem um familiar detido em Patrocínio não verá o anúncio. Reavaliar só se o plantão ampliar |
 | **Programação** | **24 horas, 7 dias** (exceção autorizada: plantão real) |
 | Ajuste de lance por horário | **+30% das 19h às 7h e nos fins de semana** (quando os escritórios estão fechados e a concorrência de quem atende cai) |
 | **Ligação** | Recurso de ligação **24h** + botão "ligar" no topo da página. No criminal, **a ligação é a conversão principal** |
@@ -277,7 +277,7 @@ São 3 anúncios por grupo, com os títulos e descrições abaixo combinados de 
 |---|---|---:|---:|---:|
 | 0 | Perfil no Google, avaliações, páginas, GEO, diretórios | 0 (tempo da equipe) | — | — |
 | 1 | `GADS_TRAB_BUSCA_ANELB` | 60 | 1,97 | 60% |
-| 1 | `GADS_CRIM_BUSCA_ANELA` (teste) | 40 | 1,32 | 40% |
+| 1 | `GADS_CRIM_BUSCA_PTC` (teste) | 40 | 1,32 | 40% |
 | 2 | ChatGPT Ads | 0 | — | — |
 | 3 | Remarketing / impulsionamento | 0 | — | — |
 | **A partir de março** | Rodízio: o trabalhista dá lugar ao `GADS_PREV_BUSCA_ANELA` (aposentadoria rural + benefício negado), salvo se os dados de jan–fev mandarem manter | (60) | | |
@@ -289,7 +289,7 @@ São 3 anúncios por grupo, com os títulos e descrições abaixo combinados de 
 | Campanha | R$ 500 | R$ 1.000 | R$ 1.500 |
 |---|---:|---:|---:|
 | Trabalhista (Anel B) | 200 | 300 | 400 |
-| Criminal 24h (Anel A → A+Monte Carmelo/Coromandel) | 100 | 150 | 200 |
+| Criminal 24h (Patrocínio; ampliar só se o plantão ampliar) | 100 | 150 | 200 |
 | Previdenciário: rural + benefício negado (Anel A) | 200 | 300 | 400 |
 | Previdenciário: auxílio-doença e BPC (Anel B) | — | 250 | 300 |
 | Teste Anel C (Patos de Minas, previdenciário rural) | — | — | 100 |
@@ -304,12 +304,21 @@ São 3 anúncios por grupo, com os títulos e descrições abaixo combinados de 
 ## RESUMO DA FASE 4 (5 linhas)
 
 1. **Camada 0 é o motor:** Perfil no Google corrigido (nome sem "- ADVOGADO", serviços, fotos, plantão na descrição), rotina de avaliações passiva, 4 páginas de área com FAQ, schema e NAP igual em 9 bases.
-2. **Camada 1:** duas campanhas só de Pesquisa: trabalhista no Anel B (R$ 60; seg a sex 7h–21h e sáb) e criminal 24h no Anel A (R$ 40; +30% à noite e no fim de semana). Correspondência exata e de frase, sem ampla e sem recursos automáticos.
+2. **Camada 1:** duas campanhas só de Pesquisa: trabalhista no Anel B (R$ 60; seg a sex 7h–21h e sáb) e criminal 24h só em Patrocínio (R$ 40; +30% à noite e no fim de semana). Correspondência exata e de frase, sem ampla e sem recursos automáticos.
 3. **Lance:** maximizar cliques com teto (R$ 6 / R$ 12) por 30 dias, depois CPC manual. Lance por conversão nunca, por falta de volume.
 4. **Descartados:** ChatGPT Ads (proibido pela política oficial) e remarketing (risco ético e volume). Impulsionamento educativo só a partir de R$ 1.500.
 5. **Escala:** degraus de R$ 500, 1.000 e 1.500, liberados só com custo por contrato comprovado.
 
-## DECISÕES QUE DEPENDEM DE VOCÊ
+## DECISÕES TOMADAS (27/11/2026)
+
+| # | Pergunta | Resposta | Efeito |
+|---|---|---|---|
+| 1 | Nome no Perfil do Google = "Arthur Pires Nascimento Advocacia" | **Sim** | Aplicar na correção do perfil e manter igual em toda a web |
+| 2 | Plantão em Monte Carmelo e Coromandel? | **Não, apenas Patrocínio** | Campanha criminal restrita a Patrocínio: `GADS_CRIM_BUSCA_PTC_202612` |
+| 3 | Trabalhista fora do expediente (7h–21h + sábado) | **Sim** | Mantida a programação |
+| 4 | Tom dos rascunhos dos anúncios | **Aprovado** | Base para a versão final da Fase 6 |
+
+## DECISÕES QUE DEPENDIAM DE VOCÊ (lista original)
 
 | # | Pergunta |
 |---|---|

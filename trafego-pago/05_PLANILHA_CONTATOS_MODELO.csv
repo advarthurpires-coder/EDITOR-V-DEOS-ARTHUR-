@@ -1,0 +1,4 @@
+id,data_contato,hora,canal_entrada,codigo_ref,origem_declarada,campanha,area,subtema,cidade,qualificado,motivo_desqualificacao,consulta_agendada,data_consulta,compareceu,contrato_fechado,data_contrato,honorario_previsto_rs,tipo_honorario,tempo_1a_resposta_min,responsavel,observacoes
+EXEMPLO-001,2027-01-08,19:42,WhatsApp,A-TRB,Google,GADS_TRAB_BUSCA_ANELB_202612,TRAB,rescisao nao paga,Monte Carmelo,S,,S,2027-01-11,S,S,2027-01-11,2500,fixo+exito,15,Marcela,EXEMPLO - APAGAR ESTA LINHA
+EXEMPLO-002,2027-01-09,23:10,Ligacao,,Google,GADS_CRIM_BUSCA_PTC_202612,CRIM,flagrante,Patrocinio,S,,N,,,S,2027-01-09,3000,fixo,0,Dr. Arthur,EXEMPLO - APAGAR ESTA LINHA
+EXEMPLO-003,2027-01-10,10:05,WhatsApp,O-TRB,Google,ORGANICO,TRAB,calcular rescisao,Patrocinio,N,so queria calcular,N,,,N,,,,,Marcela,EXEMPLO - APAGAR ESTA LINHA
