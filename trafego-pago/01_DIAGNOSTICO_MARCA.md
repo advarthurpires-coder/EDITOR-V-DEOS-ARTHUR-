@@ -125,7 +125,18 @@ O servidor responde bem. **O peso vem do Elementor com muitos addons** (Elemento
 
 ## 3. Conformidade OAB do site [BLOQUEANTE]
 
-O Google Ads leva tráfego pago para o site. **Na prática, a página de destino vira parte do anúncio**, e o que está nela passa a ser publicidade custeada pelo escritório. Base: Provimento 205/2021 (vedação de promessa de resultado, de casos concretos para captação e de autopromoção mercantil), CED (arts. 39 a 47, publicidade profissional) e o próprio Manual de Marca (4.4).
+O Google Ads leva tráfego pago para o site. **Na prática, a página de destino vira parte do anúncio**, e o que está nela passa a ser publicidade custeada pelo escritório.
+
+**Base normativa (texto oficial do Provimento 205/2021, lido em oab.org.br em 27/11/2026):**
+- **Art. 1º, § 1º:** *"As informações veiculadas deverão ser objetivas e verdadeiras…"*; o § 2º obriga a comprovar a veracidade quando a OAB pedir.
+- **Art. 3º, I:** veda *"referência, direta ou indireta, a valores de honorários, forma de pagamento, gratuidade ou descontos e reduções de preços como forma de captação de clientes"*.
+- **Art. 3º, III:** veda *"anúncio de especialidades para as quais não possua título certificado ou notória especialização"*.
+- **Art. 3º, IV:** veda *"orações ou expressões persuasivas, de autoengrandecimento ou de comparação"*.
+- **Art. 6º, parágrafo único:** veda, **em qualquer publicidade**, *"a menção à promessa de resultados ou a utilização de casos concretos para oferta de atuação profissional"*.
+- **Anexo Único, "Aquisição de palavra-chave a exemplo do Google Ads":** *"Permitida (…) quando responsivo a uma busca iniciada pelo potencial cliente e desde que as palavras selecionadas estejam em consonância com ditames éticos. Proibido o uso de anúncios ostensivos em plataformas de vídeo."*
+- Complementam: CED (arts. 39 a 47, publicidade profissional) e o Manual de Marca (4.4).
+
+> **Decisão registrada (27/11/2026):** o Dr. Arthur confirmou que **os três depoimentos são fictícios**. Os três saem do site, inclusive o da "Ana Paula". Depoimento inventado viola o art. 1º, § 1º (informação verdadeira) independentemente do conteúdo, e no Google Ads se enquadra em "declarações enganosas", que pode suspender a conta.
 
 | # | Trecho literal no site | Onde | Problema | Ação |
 |---|---|---|---|---|
@@ -149,7 +160,7 @@ O Google Ads leva tráfego pago para o site. **Na prática, a página de destino
 **Recomendação: não mencionar nem no anúncio nem na página de destino.** A informação deve ser dada **só na conversa individual**, depois que a pessoa já procurou o escritório.
 
 Por quê:
-1. O Provimento 205/2021 veda a menção a gratuidade, honorários, descontos e forma de pagamento **como forma de captação**. Uma página paga que diz "primeira análise sem custo" é exatamente isso, mesmo escrita de forma "informativa".
+1. O **art. 3º, I, do Provimento 205/2021** veda a referência *"direta ou indireta"* a *"gratuidade"* *"como forma de captação de clientes"*. O Anexo Único repete a regra para conteúdo (*"sem divulgação de resultados concretos obtidos, clientes, valores ou gratuidade"*). Uma página paga que diz "primeira análise sem custo" é exatamente isso, mesmo escrita de forma "informativa".
 2. A gratuidade vale só para duas áreas e só para um lado (empregado). Na página isso gera confusão e expectativa em quem busca outras áreas.
 3. No atendimento individual (Marcela/Helena), responder "a primeira análise do seu caso de INSS não é cobrada" a quem **já perguntou** é informação ao interessado, não publicidade dirigida a público indeterminado.
 
@@ -232,8 +243,9 @@ Ficará documentado no roteiro de qualificação (Fase 6).
 
 ## 7. Achados de contexto que já afetam as fases seguintes
 
-1. **ChatGPT Ads (alerta antecipado).** Fontes secundárias recentes (agências, novembro/2026) dizem que o autoatendimento está liberado para empresas brasileiras, **mas que a política da OpenAI proíbe anúncios de serviços jurídicos fora dos EUA**. Uma delas cita a política em inglês: *"Ads for legal services outside of the US are currently prohibited."* Ainda não consegui ler a página oficial da OpenAI, porque ela está fora da rede liberada. **Se isso se confirmar na Fase 4, a Camada 2 sai do plano e a verba vai para o Google e para GEO orgânico** (ser citado pelo ChatGPT sem pagar).
-2. **Provimento 205/2021.** A revisão está em andamento no Conselho Federal: há a apresentação de propostas de outubro/2025 e um grupo de trabalho desde maio/2025. Até novembro/2026 as fontes consultadas não registram texto novo publicado. **O texto de 2021 segue em vigor** e é a régua deste plano. Vou reconfirmar antes de fechar a Fase 4.
+1. **ChatGPT Ads: CONFIRMADO na fonte oficial.** A página *OpenAI Ads Policies* (https://openai.com/policies/ad-policies/, versão 1.7, novembro/2026) diz: *"Ads for legal services outside of the US are currently prohibited."* A mesma página exclui da exibição de anúncios conversas sobre *"urgent legal jeopardy"* (situação jurídica urgente). **A Camada 2 (ChatGPT Ads) sai do plano.** O esforço vai para GEO orgânico (ser citado pelo ChatGPT sem pagar), que custa zero.
+2. **Provimento 205/2021.** O texto vigente foi lido na íntegra no site oficial do Conselho Federal. A revisão está em andamento: há a apresentação de propostas de outubro/2025 e um grupo de trabalho desde maio/2025. Até novembro/2026 as fontes consultadas não registram texto novo publicado. **O texto de 2021 segue em vigor** e é a régua deste plano.
+2-A. **Agente "Helena" (IA no WhatsApp).** O Anexo Único do Provimento admite chatbot para *"responder as primeiras dúvidas"*, *"encaminhar as primeiras informações"* e *"coletar dados"*. Ele **não admite** *"aplicativos (…) para responder automaticamente consultas jurídicas a não clientes"*. A Helena pode triar e agendar, **mas não pode dizer à pessoa se ela tem ou não direito**. Isso será regra escrita no roteiro da Fase 6.
 3. **Google Ads.** Não encontrei política específica que restrinja anúncios de serviços jurídicos no Brasil. Valem a verificação de anunciante e as regras gerais (declarações enganosas, depoimentos). Para referência, a OAB consta como registro pertinente apenas no programa de verificação de **serviços financeiros**, que não se aplica aqui. Vou confirmar na Central de Políticas na Fase 4.
 4. **Quem mexe no site é a See Harley, não a Otimiza.** O briefing da Fase 6 precisará envolver as duas agências, ou definir uma responsável pelas páginas de destino.
 
@@ -245,7 +257,9 @@ Ficará documentado no roteiro de qualificação (Fase 6).
 - Site auditado: https://advarthurpires.com.br/ e sitemap https://advarthurpires.com.br/sitemap_index.xml (coletado em 27/11/2026)
 - Metas de Core Web Vitals: https://web.dev/articles/vitals
 - Status da revisão do Provimento 205: https://desmistificando.com.br/novo-provimento-publicidade-oab-como-se-preparar/ · propostas OAB (out/2025): https://s.oab.org.br/arquivos/2025/10/b0a81d83-3467-41bf-8eed-083a117267cb.pdf · texto oficial: https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021
-- ChatGPT Ads e serviços jurídicos (fontes secundárias, a confirmar): https://chatjuridico.com.br/chatgpt-ads-para-advogados/ · https://casadoads.com.br/11389-2/ · https://agenciacapta.com.br/blog/quem-pode-anunciar-no-chatgpt-e-quanto-custa-comecar
+- Provimento 205/2021, texto oficial: https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021 (lido em 27/11/2026)
+- OpenAI Ads Policies v1.7 (oficial): https://openai.com/policies/ad-policies/
+- ChatGPT Ads e serviços jurídicos (fontes secundárias, já superadas pela fonte oficial): https://chatjuridico.com.br/chatgpt-ads-para-advogados/ · https://casadoads.com.br/11389-2/ · https://agenciacapta.com.br/blog/quem-pode-anunciar-no-chatgpt-e-quanto-custa-comecar
 - Google Ads, políticas: https://support.google.com/adspolicy/answer/6008942?hl=pt-BR · verificação de serviços financeiros: https://support.google.com/adspolicy/answer/12390454?hl=pt-BR
 - Depoimentos e avaliações (OAB-SP): https://www.oabsp.org.br/noticia/25-07-24-1612-marketing-juridico-sem-riscos-um-guia-da-publicidade-etica-na-advocacia
 - Razão social e CNPJ: https://www.econodata.com.br/consulta-empresa/54932920000177-ARTHUR-PIRES-NASCIMENTO-SOCIEDADE-INDIVIDUAL-DE-ADVOCACIA
@@ -258,9 +272,21 @@ Ficará documentado no roteiro de qualificação (Fase 6).
 2. **Bloqueante ético:** a home tem depoimentos que relatam resultado e frases de resultado. É preciso remover antes de qualquer anúncio.
 3. **Bloqueante técnico:** não há página por área, conversão rastreada, origem identificada no WhatsApp nem telefone clicável.
 4. O site é lento no celular (LCP ≈ 8,6 s), e o banner de cookies em inglês cobre o botão de contato.
-5. O ChatGPT Ads provavelmente **não aceita** advocacia no Brasil (a confirmar na Fase 4). A verba tende a ir para o Google + GEO.
+5. O ChatGPT Ads **não aceita** advocacia fora dos EUA (confirmado na política oficial v1.7). A verba vai para o Google + GEO.
 
-## 10. Decisões e informações que dependem de você
+## 10-A. Decisões tomadas pelo Dr. Arthur (27/11/2026)
+
+| # | Pergunta | Resposta | Efeito no plano |
+|---|---|---|---|
+| 1 | Os depoimentos são reais? | **Não** | Remover os três (Bloco A1 passa a ser "remover tudo") |
+| 2 | O plantão criminal 24h é real? | **Sim** | A campanha criminal fica elegível. Site, Perfil no Google e Instagram precisam informar o plantão de forma igual |
+| 3 | Orçamento de mídia | **R$ 100/mês no início** | Plano refeito para microverba: 1 campanha, 1 área, correspondência exata, raio curto. A Camada 0 (grátis) vira o motor principal. Os cenários de R$ 500 / 1.000 / 1.500 ficam como degraus de escala |
+| 4 | "+1.000 clientes" e "+6 anos" são verificáveis? | **Sim** | Podem ficar no institucional (art. 1º, § 2º), **sem** o título "Resultados reais" e **fora** das páginas de anúncio (art. 3º, IV, autoengrandecimento) |
+| 5 | A sociedade tem número próprio na OAB/MG? | **Não** | Nos anúncios e nas páginas usar "Dr. Arthur Pires Nascimento, OAB/MG 212.111" + o nome da sociedade. Recomendado conferir na certidão da OAB/MG o número de registro da sociedade: o registro dos atos constitutivos no Conselho Seccional é o que dá personalidade jurídica à sociedade (EAOAB, art. 15, § 1º) |
+
+**Ainda pendentes:** acesso de administrador (WordPress, GA4, Perfil no Google); se já existe conta Google Ads; números do funil por área; prints do Perfil no Google.
+
+## 10. Decisões e informações que dependiam de você (lista original)
 
 | # | Pergunta | Por que importa |
 |---|---|---|
