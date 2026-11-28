@@ -2,7 +2,7 @@
 
 > Gerado de `biblioteca/catalogo.json` por `python3 scripts/catalogo.py --md`. Não edite à mão.
 
-**387 recursos** · ✅ 198 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
+**391 recursos** · ✅ 202 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
 
 | | Estado | Significado |
 |---|---|---|
@@ -90,7 +90,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Motion graphics (`motion_graphics`)
 
-✅ 22 · 🧪 5 · 🔌 0 · 📋 2
+✅ 24 · 🧪 5 · 🔌 0 · 📋 2
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -123,6 +123,8 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | ✅ | **Animated Callout** | Destaque animado (círculo/seta) apontando um detalhe. | hyperframes, remotion | `python3 scripts/blocos.py renderizar hw-callout-circle saida.mp4 \| python3 scripts/blocos.py sobrepor video.mp4 hw-callout-circle saida.mp4 --inicio 1 \| alternativas: yt-circle-pointer` |
 | 📋 | **Kinetic Shapes** | Formas geométricas em movimento rítmico. | remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | ✅ | **Animated Lower Third** | Tarja com nome e cargo. | hyperframes, remotion | `Remotion: LowerThird \| HF: lt-clean-bar, lt-mask-reveal, lt-side-rule e outras 8 variações` |
+| ✅ | **Carteira de Trabalho 3D com cédulas** | CTPS desenhada em CSS 3D no layout real (textos prateados, brasão em traço próprio, páginas com espessura, reflexo) com cédulas ilustradas de R$ 100 subindo de dentro; componentes BrasaoRelevo e NotaCem reutilizáveis. | remotion | `<CarteiraTrabalho largura={540} notas={4} notasInicio={34} />` |
+| ✅ | **Selo-medalha** | Selo dourado com número + ordinal e rótulo; variantes 'roseta' (serrilhada, texto circular, fitas) e 'discreta' (disco marinho com aros finos), com brilho animado. | remotion | `<SeloMedalha variante="discreta" numero="13" ordinal rotulo="SALÁRIO" />` |
 
 ## Legendas e tipografia (`legendas_tipografia`)
 
@@ -372,7 +374,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Narração, música e pós-produção de áudio (`audio`)
 
-✅ 16 · 🧪 0 · 🔌 0 · 📋 10
+✅ 17 · 🧪 0 · 🔌 0 · 📋 10
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -402,6 +404,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | ✅ | **Audio Gate** | Gate: silencia ruído abaixo de um limiar. | ffmpeg, whisper | `python3 scripts/estudio.py audio entrada.mp4 saida.mp4 --gate` |
 | ✅ | **De-esser** | Reduz sibilância (S, Ç, X) da voz. | ffmpeg, whisper | `python3 scripts/estudio.py audio entrada.mp4 saida.mp4 --deesser` |
 | 📋 | **Voice Isolation** | Isola a voz do fundo (música/ruído). | ffmpeg, whisper | `FFmpeg arnndn exige arquivo de modelo (não instalado)` — Especificação para futura implementação; não presumir que o efeito já execute. |
+| ✅ | **Trilha de suspense/notícia sintetizada** | Trilha original sem direitos de terceiros: pad grave em ré menor, tique-taque de relógio, pulso de baixo em colcheias, arpejo de tensão, impactos/whooshes do estúdio nas trocas de cena, riser e acorde-sino na assinatura. | ffmpeg | `python3 scripts/trilha_noticia.py saida.wav --duracao 16 --bpm 120 --cenas 0,3,7,11 --selo 1.5 --riser 10 --final 13.5` |
 
 ## Automação de edição com IA (`automacao_ia`)
 
@@ -438,7 +441,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Modelos e formatos (`templates`)
 
-✅ 8 · 🧪 0 · 🔌 0 · 📋 18
+✅ 9 · 🧪 0 · 🔌 0 · 📋 18
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -468,6 +471,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | 📋 | **Product Showcase** | Vitrine de produto. | remotion, hyperframes | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Interview Highlights** | Melhores momentos de entrevista com tarjas e legendas. | remotion, hyperframes | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Social Story** | Stories 9:16 de 15 s com CTA. | remotion, hyperframes | Especificação para futura implementação; não presumir que o efeito já execute. |
+| ✅ | **Plantão Notícia (informativo jurídico 9:16)** | Informativo estilo notícia 100% motion no padrão visual do perfil (marinho/dourado, serifa + Montserrat): gancho com CTPS 3D e cédulas, cartões de data com filete dourado, bloco de atenção/fonte, letreiro PLANTÃO e assinatura com logo. Fundo: texto legal em marca d'água + foco de luz. | remotion | `npx remotion render src/index.ts PlantaoNoticia out/x.mp4 --props=props.json (props: rotulo, titulo[], subtitulo, datas[2], atencao, ticker[], arroba, site, oab, trilha)` |
 
 ## Ferramentas do estúdio (`infraestrutura`)
 

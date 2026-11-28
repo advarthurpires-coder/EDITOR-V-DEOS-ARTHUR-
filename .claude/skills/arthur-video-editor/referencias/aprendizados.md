@@ -93,3 +93,26 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   Figma) não servem para o escritório → criadas `AberturaYoutube`/`EncerramentoYoutube` próprias.
 - `npx remotion still` falhou uma vez com `getaddrinfo ENOTFOUND remotion.media` (consulta de rede do Remotion) e funcionou
   na repetição: se ocorrer, repetir o comando.
+
+## 2026-11-28 — Reels "Plantão 13º salário" (recriação de referência de terceiro, 100% motion)
+- **Identidade oficial observada no perfil** (prints do Instagram): marinho muito escuro (≈ `#050a26`, amostrado
+  `rgb(4,8,36)`), dourado champanhe (≈ `#c9a061`, amostrado `rgb(200,160,96)`), títulos serifados em caixa-alta,
+  textos em sans geométrica (Montserrat), molduras finas douradas, @ e site em microtexto no topo, logo branca.
+  Logo oficial em `projetos/remotion-base/public/marca/` (original, branca e dourada, com transparência).
+  `marca.ts` ainda tem o dourado provisório `#e8c77a` — a composição `PlantaoNoticia` usa a paleta do perfil localmente.
+- **Referência de terceiro**: o vídeo enviado era de outro escritório e usava personagem de TV → recriado só o *conteúdo
+  factual* (datas), sem reaproveitar imagem, personagem, música nem @ alheios.
+- **Datas de 2026**: 30/11 é segunda; 20/12 (prazo da Lei 4.749/65, art. 1º) cai no domingo → pagamento antecipado
+  para sexta, 18/12. Sempre conferir o dia da semana com `python3 -c "import datetime; ..."` antes de afirmar prazos.
+- **Preferências do Dr. Arthur nesta peça**: não gostou de partículas subindo ("efeito de neve") → fundo trocado por
+  texto da lei em marca d'água (rolagem lenta em perspectiva, opacidade 0,12, blur 1,2 px, máscara de fade) + foco de luz
+  de estúdio. Quer objetos **fiéis ao real** (CTPS com layout oficial e prata; cédulas de R$ 100 parecidas com as
+  verdadeiras) e **sem selos**: a roseta com fitas foi "exagerada", a variante discreta também foi recusada → ficou a escrita
+  "13º SALÁRIO" solta em dourado (serifa + Montserrat espaçada), com reflexo. Preferir tipografia pura a badges.
+- **CSS 3D no Remotion**: `transform-style: preserve-3d` funciona no Chrome headless; para itens "dentro" do livro
+  (cédulas), usar `translateZ` entre contracapa (−e/2) e capa (+e/2) — a capa oculta naturalmente a parte de baixo.
+- **Texto em capa estreita**: Inter caixa-alta é larga; `scaleX(0.88)` simula a fonte condensada da CTPS.
+- **Cédula na vertical**: desenhar na horizontal e girar com `translate(200 0) rotate(90)` — a borda esquerda vira o topo.
+  O valor "100" precisa ficar no lado **visível** da cédula (as da direita cobrem o lado direito das da esquerda).
+- **Ordinal "º" na Playfair** fica desproporcional → compor com "o" menor + traço (SVG/flex).
+- **Trilha**: `scripts/trilha_noticia.py` gera em ~3 s; −18,6 LUFS antes do export (normalizar para −14 no `exportar`).

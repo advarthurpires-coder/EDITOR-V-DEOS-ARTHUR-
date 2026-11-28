@@ -9,3 +9,4 @@ export * from "./Atmosfera";
 export * from "./MaquinaEscrever";
 export * from "./TransicaoShader";
 export * from "./CarteiraTrabalho";
+export * from "./SeloMedalha";

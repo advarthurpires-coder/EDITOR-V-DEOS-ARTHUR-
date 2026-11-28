@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import "@fontsource/montserrat/500.css";
 import "@fontsource/montserrat/600.css";
 import "@fontsource/montserrat/700.css";
@@ -93,50 +93,75 @@ const Rico: React.FC<{ texto: string; corDestaque?: string }> = ({ texto, corDes
   </>
 );
 
-const Fundo: React.FC = () => {
+// Texto legal exibido em marca d'água no fundo (Lei 4.090/1962 e Lei 4.749/1965)
+const TEXTO_LEI = [
+  { t: "LEI Nº 4.090, DE 13 DE JULHO DE 1962", titulo: true },
+  { t: "Art. 1º No mês de dezembro de cada ano, a todo empregado será paga, pelo empregador, uma gratificação salarial, independentemente da remuneração a que fizer jus." },
+  { t: "LEI Nº 4.749, DE 12 DE AGOSTO DE 1965", titulo: true },
+  { t: "Art. 1º A gratificação salarial instituída pela Lei nº 4.090, de 13 de julho de 1962, será paga pelo empregador até o dia 20 de dezembro de cada ano, compensada a importância que, a título de adiantamento, o empregado houver recebido na forma do artigo seguinte." },
+  { t: "Art. 2º Entre os meses de fevereiro e novembro de cada ano, o empregador pagará, como adiantamento da gratificação referida no artigo precedente, de uma só vez, metade do salário recebido pelo respectivo empregado no mês anterior." },
+  { t: "§ 1º O empregador não estará obrigado a pagar o adiantamento, no mesmo mês, a todos os seus empregados." },
+  { t: "§ 2º O adiantamento será pago ao ensejo das férias do empregado, sempre que este o requerer no mês de janeiro do correspondente ano." },
+];
+
+/** Fundo: gradiente marinho + texto da lei em marca d'água (rolagem lenta, em perspectiva) + foco de luz de estúdio. */
+const Fundo: React.FC<{ focoX: number; focoIntensidade: number }> = ({ focoX, focoIntensidade }) => {
   const frame = useCurrentFrame();
-  const particulas = Array.from({ length: 34 }, (_, i) => {
-    const x = random(`px${i}`) * 1080;
-    const v = 0.4 + random(`pv${i}`) * 1.1;
-    const y = ((random(`py${i}`) * 2100 - frame * v) % 2100 + 2100) % 2100 - 90;
-    const r = 1.5 + random(`pr${i}`) * 3.5;
-    const o = 0.15 + random(`po${i}`) * 0.45;
-    return { x: x + Math.sin((frame + i * 20) / 40) * 12, y, r, o };
-  });
-  const luzX = 540 + Math.sin(frame / 70) * 180;
-  const luzY = 760 + Math.cos(frame / 90) * 120;
-  return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 90% 70% at 50% 42%, ${cor.marinhoClaro} 0%, ${cor.marinhoMedio} 38%, ${cor.marinho} 72%, #01030f 100%)` }}>
-      {/* feixe de luz dourado suave */}
-      <div style={{ position: "absolute", left: luzX - 520, top: luzY - 520, width: 1040, height: 1040, borderRadius: "50%", background: "radial-gradient(circle, rgba(201,160,97,.16) 0%, rgba(201,160,97,0) 65%)" }} />
-      {/* linhas finas de grade editorial */}
-      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, opacity: 0.08 }}>
-        {Array.from({ length: 12 }, (_, i) => (
-          <line key={i} x1={0} y1={160 * i + ((frame * 0.6) % 160)} x2={1080} y2={160 * i + ((frame * 0.6) % 160) - 260} stroke={cor.ouro} strokeWidth={1} />
-        ))}
-      </svg>
-      {particulas.map((p, i) => (
-        <div key={i} style={{ position: "absolute", left: p.x, top: p.y, width: p.r * 2, height: p.r * 2, borderRadius: "50%", background: cor.ouroClaro, opacity: p.o, filter: `blur(${p.r > 3.5 ? 2 : 0.5}px)` }} />
+  const rolagem = -frame * 1.1;
+  const balanco = Math.sin(frame / 55) * 4;
+  const bloco = (k: number) => (
+    <div key={k} style={{ paddingBottom: 60 }}>
+      {TEXTO_LEI.map((l, i) => (
+        <p key={i} style={{ margin: "0 0 34px", fontFamily: l.titulo ? fonteSans : fonteSerif, fontWeight: l.titulo ? 700 : 500, fontSize: l.titulo ? 30 : 40, letterSpacing: l.titulo ? 5 : 0.3, lineHeight: 1.5, textAlign: l.titulo ? "center" : "justify", color: l.titulo ? "rgba(201,160,97,.5)" : "rgba(210,222,255,.55)" }}>
+          {l.t}
+        </p>
       ))}
+    </div>
+  );
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 95% 70% at 50% 40%, ${cor.marinhoClaro} 0%, ${cor.marinhoMedio} 40%, ${cor.marinho} 74%, #01030f 100%)` }}>
+      {/* marca d'água da lei */}
+      <AbsoluteFill style={{ perspective: 1400, opacity: 0.12, filter: "blur(1.2px)", WebkitMaskImage: "linear-gradient(180deg, transparent 4%, #000 26%, #000 72%, transparent 96%)", maskImage: "linear-gradient(180deg, transparent 4%, #000 26%, #000 72%, transparent 96%)" }}>
+        <div style={{ position: "absolute", left: 40, right: 40, top: 260, transform: `rotateX(24deg) translateY(${rolagem}px)`, transformOrigin: "50% 0%" }}>
+          {bloco(0)}
+          {bloco(1)}
+        </div>
+      </AbsoluteFill>
+      {/* foco de luz de estúdio: cone de cima + poça de luz */}
+      <div style={{ position: "absolute", left: focoX - 560 + balanco * 6, top: -120, width: 1120, height: 1900, opacity: 0.5 * focoIntensidade, background: "linear-gradient(180deg, rgba(150,180,255,.30) 0%, rgba(150,180,255,.10) 55%, rgba(150,180,255,0) 100%)", clipPath: "polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%)", filter: "blur(40px)", transform: `rotate(${balanco * 0.6}deg)`, transformOrigin: "50% 0%", mixBlendMode: "screen" }} />
+      <div style={{ position: "absolute", left: focoX - 520, top: 820, width: 1040, height: 900, borderRadius: "50%", opacity: focoIntensidade, background: "radial-gradient(ellipse at center, rgba(130,165,255,.22) 0%, rgba(201,160,97,.08) 45%, rgba(0,0,0,0) 70%)" }} />
+      {/* contraluz dourado discreto no topo */}
+      <div style={{ position: "absolute", left: 540 - 700, top: -500, width: 1400, height: 1000, borderRadius: "50%", background: "radial-gradient(circle, rgba(201,160,97,.14) 0%, rgba(201,160,97,0) 60%)" }} />
     </AbsoluteFill>
   );
 };
 
-/** Selo dourado "13º" que carimba sobre a carteira (com impacto sonoro na trilha em 1,5 s). */
+/** Escrita "13º SALÁRIO" solta, em dourado, ao lado da carteira (impacto sonoro na trilha em 1,5 s). */
 const SeloTreze: React.FC<{ recuo: number; ocultar: number }> = ({ recuo, ocultar }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: frame - 45, fps, config: { damping: 9, stiffness: 220 } });
-  const escala = interpolate(s, [0, 1], [2.4, 1]);
-  const giro = Math.sin(frame / 50) * 3 - 12;
+  const s = spring({ frame: frame - 45, fps, config: { damping: 15, stiffness: 160 } });
+  const escala = interpolate(s, [0, 1], [1.35, 1]);
+  const brilho = interpolate(frame, [56, 84], [130, -30], cl); // reflexo atravessando as letras
+  const dourado: React.CSSProperties = {
+    background: `linear-gradient(100deg, #a67c3f 0%, ${cor.ouro} 30%, #fff3d2 45%, ${cor.ouro} 60%, #b8894a 100%)`,
+    backgroundSize: "260% 100%",
+    backgroundPosition: `${brilho}% 0`,
+    WebkitBackgroundClip: "text",
+    backgroundClip: "text",
+    color: "transparent",
+  };
+  const t2 = interpolate(frame, [54, 66], [0, 1], { ...cl, easing: curvas.saida });
   return (
-    <div style={{ position: "absolute", left: 730, top: 990, opacity: Math.min(1, s * 2) * (1 - recuo) * ocultar, transform: `scale(${escala}) rotate(${giro}deg)` }}>
-      <div style={{ width: 230, height: 230, borderRadius: "50%", background: `radial-gradient(circle at 35% 30%, ${cor.ouroClaro} 0%, ${cor.ouro} 45%, #8a6a35 100%)`, boxShadow: "0 24px 60px rgba(0,0,0,.6), inset 0 0 0 6px rgba(255,255,255,.18), inset 0 0 0 12px rgba(138,106,53,.6)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: cor.marinho }}>
-        <div style={{ display: "flex", alignItems: "flex-start", fontFamily: fonteSerif, fontWeight: 700, fontSize: 104, lineHeight: 0.95 }}>
-          13<span style={{ fontFamily: fonteSans, fontWeight: 800, fontSize: 40, lineHeight: 1, marginTop: 8, marginLeft: 2, textDecoration: "underline", textUnderlineOffset: 4 }}>o</span>
-        </div>
-        <div style={{ fontFamily: fonteSans, fontWeight: 800, fontSize: 22, letterSpacing: 4, marginTop: 4 }}>SALÁRIO</div>
+    <div style={{ position: "absolute", left: 30, top: 1268, opacity: Math.min(1, s * 1.6) * (1 - recuo) * ocultar, transform: `scale(${escala}) rotate(-4deg)`, transformOrigin: "30% 60%", filter: "drop-shadow(0 10px 22px rgba(0,0,0,.75))" }}>
+      <div style={{ display: "flex", alignItems: "flex-start" }}>
+        <span style={{ ...dourado, fontFamily: fonteSerif, fontWeight: 700, fontSize: 190, lineHeight: 0.9 }}>13</span>
+        <span style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: 14, marginLeft: 4 }}>
+          <span style={{ ...dourado, fontFamily: fonteSerif, fontWeight: 700, fontSize: 70, lineHeight: 0.9 }}>o</span>
+          <span style={{ width: 34, height: 6, borderRadius: 3, marginTop: 4, background: `linear-gradient(90deg, ${cor.ouro}, ${cor.ouroClaro})` }} />
+        </span>
       </div>
+      <div style={{ marginTop: 6, marginLeft: 8, fontFamily: fonteSans, fontWeight: 800, fontSize: 32, letterSpacing: 7, color: cor.ouroClaro, opacity: t2, transform: `translateY(${(1 - t2) * 14}px)` }}>SALÁRIO</div>
     </div>
   );
 };
@@ -177,19 +202,19 @@ const Gancho: React.FC<{ p: PropsPlantaoNoticia }> = ({ p }) => {
   const frame = useCurrentFrame();
   const saida = interpolate(frame, [T.data1 - 8, T.data1 + 2], [0, 1], { ...cl, easing: curvas.entrada });
   return (
-    <div style={{ position: "absolute", top: 410, width: "100%", textAlign: "center", opacity: 1 - saida, transform: `translateY(${-50 * saida}px)` }}>
+    <div style={{ position: "absolute", top: 392, width: "100%", textAlign: "center", opacity: 1 - saida, transform: `translateY(${-50 * saida}px)` }}>
       {p.titulo.map((linha, i) => {
         const t = interpolate(frame, [6 + i * 5, 22 + i * 5], [0, 1], { ...cl, easing: curvas.expressiva });
         return (
-          <div key={i} style={{ overflow: "hidden", height: 118 }}>
+          <div key={i} style={{ overflow: "hidden", height: 106 }}>
             <div
               style={{
                 fontFamily: fonteSerif,
                 fontWeight: 600,
-                fontSize: 112,
-                lineHeight: "118px",
+                fontSize: 100,
+                lineHeight: "106px",
                 letterSpacing: 1,
-                transform: `translateY(${(1 - t) * 118}px)`,
+                transform: `translateY(${(1 - t) * 106}px)`,
                 ...(i === 0 ? ouroGradiente : { color: cor.branco }),
               }}
             >
@@ -198,10 +223,9 @@ const Gancho: React.FC<{ p: PropsPlantaoNoticia }> = ({ p }) => {
           </div>
         );
       })}
-      <div style={{ marginTop: 26, fontFamily: fonteSans, fontWeight: 500, fontSize: 40, color: cor.suave, opacity: interpolate(frame, [22, 34], [0, 1], cl), transform: `translateY(${interpolate(frame, [22, 34], [20, 0], { ...cl, easing: curvas.saida })}px)` }}>
+      <div style={{ marginTop: 20, fontFamily: fonteSans, fontWeight: 500, fontSize: 38, color: cor.suave, opacity: interpolate(frame, [22, 34], [0, 1], cl), transform: `translateY(${interpolate(frame, [22, 34], [20, 0], { ...cl, easing: curvas.saida })}px)` }}>
         <Rico texto={p.subtitulo} />
       </div>
-      <div style={{ marginTop: 14, fontFamily: fonteSans, fontWeight: 600, fontSize: 20, letterSpacing: 5, color: cor.ouro, opacity: interpolate(frame, [30, 42], [0, 0.9], cl) }}>{p.atualizado}</div>
     </div>
   );
 };
@@ -293,7 +317,7 @@ const IconeSalvar: React.FC<{ tamanho: number }> = ({ tamanho }) => (
   </svg>
 );
 
-const Atencao: React.FC<{ a: PropsPlantaoNoticia["atencao"] }> = ({ a }) => {
+const Atencao: React.FC<{ a: PropsPlantaoNoticia["atencao"]; atualizado: string }> = ({ a, atualizado }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const f = frame - (T.atencao + 8);
@@ -309,7 +333,7 @@ const Atencao: React.FC<{ a: PropsPlantaoNoticia["atencao"] }> = ({ a }) => {
       <div style={{ marginTop: 24, fontFamily: fonteSans, fontWeight: 500, fontSize: 46, lineHeight: 1.35, color: cor.branco, opacity: t(1), transform: `translateY(${(1 - t(1)) * 24}px)` }}>
         <Rico texto={a.texto} corDestaque={cor.ouroClaro} />
       </div>
-      <div style={{ margin: "44px auto 0", display: "inline-block", padding: "18px 34px", border: `2px solid rgba(201,160,97,.7)`, borderRadius: 18, fontFamily: fonteSans, fontWeight: 600, fontSize: 27, letterSpacing: 1, color: cor.suave, opacity: t(2) }}>{a.fonte}</div>
+      <div style={{ margin: "44px auto 0", display: "inline-block", padding: "18px 34px", border: `2px solid rgba(201,160,97,.7)`, borderRadius: 18, fontFamily: fonteSans, fontWeight: 600, fontSize: 27, letterSpacing: 1, color: cor.suave, opacity: t(2) }}>{a.fonte}<div style={{ marginTop: 8, fontSize: 20, letterSpacing: 4, color: cor.ouro }}>{atualizado}</div></div>
       <div style={{ marginTop: 50, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, opacity: t(3) }}>
         <IconeSalvar tamanho={34} />
         <span style={{ fontFamily: fonteSans, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: cor.ouroClaro }}>{a.chamada}</span>
@@ -320,7 +344,7 @@ const Atencao: React.FC<{ a: PropsPlantaoNoticia["atencao"] }> = ({ a }) => {
 
 const Ticker: React.FC<{ itens: string[] }> = ({ itens }) => {
   const frame = useCurrentFrame();
-  const entrada = interpolate(frame, [10, 24], [0, 1], { ...cl, easing: curvas.saida });
+  const entrada = interpolate(frame, [T.data1 + 4, T.data1 + 18], [0, 1], { ...cl, easing: curvas.saida });
   const saida = interpolate(frame, [T.final - 6, T.final + 6], [0, 1], cl);
   const texto = itens.join("   •   ") + "   •   ";
   const larguraTexto = texto.length * 15.5; // aproximação para Montserrat 600 26px com tracking
@@ -372,20 +396,18 @@ export const PlantaoNoticia: React.FC<PropsPlantaoNoticia> = (p) => {
   const cEscala = interpolate(entrada, [0, 1], [1.35, 1]) * interpolate(recuo, [0, 1], [1, 0.7]);
   const cOpac = Math.min(1, entrada * 1.5) * interpolate(recuo, [0, 1], [1, 0.28]) * ocultarFinal;
   const cBlur = interpolate(recuo, [0, 1], [0, 5]);
-  const cRot = interpolate(entrada, [0, 1], [-32, -10]);
+  const cRot = interpolate(entrada, [0, 1], [-30, -7]);
 
   // destaque do cartão ativo
   const brilho1 = interpolate(frame, [T.data2, T.data2 + 14, 296, 310], [1, 0.5, 0.5, 1], cl);
 
   return (
     <AbsoluteFill style={{ backgroundColor: cor.marinho, overflow: "hidden" }}>
-      <Fundo />
+      <Fundo focoX={540 + cx} focoIntensidade={1 - 0.6 * recuo} />
       {p.mostrarCarteira !== false && (
         <>
-          {/* foco de luz sobre a carteira */}
-          <div style={{ position: "absolute", left: 540 - 420 + cx, top: 640, width: 840, height: 1200, opacity: 0.55 * cOpac * (1 - recuo), background: "radial-gradient(ellipse 50% 55% at 50% 55%, rgba(120,160,255,.28) 0%, rgba(120,160,255,0) 70%)" }} />
-          <div style={{ position: "absolute", left: 540 - 300, top: 860, opacity: cOpac, filter: cBlur > 0.1 ? `blur(${cBlur}px)` : undefined, transform: `translate(${cx}px, ${cy}px) scale(${cEscala})` }}>
-            <CarteiraTrabalho largura={600} rotacao={{ x: 16, y: -24, z: cRot }} brilhoInicio={30} brilhoDuracao={34} />
+          <div style={{ position: "absolute", left: 540 - 270, top: 990, opacity: cOpac, filter: cBlur > 0.1 ? `blur(${cBlur}px)` : undefined, transform: `translate(${cx}px, ${cy}px) scale(${cEscala})` }}>
+            <CarteiraTrabalho largura={540} rotacao={{ x: 14, y: -20, z: cRot }} brilhoInicio={30} brilhoDuracao={34} notas={4} notasInicio={34} />
           </div>
           <SeloTreze recuo={recuo} ocultar={ocultarFinal} />
         </>
@@ -402,11 +424,11 @@ export const PlantaoNoticia: React.FC<PropsPlantaoNoticia> = (p) => {
           {frame >= T.data2 && <CartaoData d={p.datas[1]} inicio={T.data2} top={940} brilhoAtivo={1} />}
         </>
       )}
-      {frame >= T.atencao + 6 && frame < T.final + 10 && <Atencao a={p.atencao} />}
+      {frame >= T.atencao + 6 && frame < T.final + 10 && <Atencao a={p.atencao} atualizado={p.atualizado} />}
       {frame < T.final + 8 && <Ticker itens={p.ticker} />}
       {frame >= T.final && <Assinatura p={p} />}
       <Vinheta intensidade={0.5} />
-      <GraoFilme opacidade={0.05} />
+      <GraoFilme opacidade={0.03} />
       {p.trilha ? <Audio src={staticFile(p.trilha)} /> : null}
     </AbsoluteFill>
   );

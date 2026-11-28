@@ -2067,6 +2067,46 @@
     "testado": true
   },
   {
+    "id": "motion_graphics.carteira-de-trabalho-3d-com-cedulas",
+    "nome": "Carteira de Trabalho 3D com cédulas",
+    "categoria": "motion_graphics",
+    "categoria_nome": "Motion graphics",
+    "tipo": "animacao",
+    "motores": [
+      "remotion"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "projetos/remotion-base/src/componentes/CarteiraTrabalho.tsx",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "CTPS desenhada em CSS 3D no layout real (textos prateados, brasão em traço próprio, páginas com espessura, reflexo) com cédulas ilustradas de R$ 100 subindo de dentro; componentes BrasaoRelevo e NotaCem reutilizáveis.",
+    "como_usar": "<CarteiraTrabalho largura={540} notas={4} notasInicio={34} />",
+    "testado": true
+  },
+  {
+    "id": "motion_graphics.selo-medalha",
+    "nome": "Selo-medalha",
+    "categoria": "motion_graphics",
+    "categoria_nome": "Motion graphics",
+    "tipo": "animacao",
+    "motores": [
+      "remotion"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "projetos/remotion-base/src/componentes/SeloMedalha.tsx",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "Selo dourado com número + ordinal e rótulo; variantes 'roseta' (serrilhada, texto circular, fitas) e 'discreta' (disco marinho com aros finos), com brilho animado.",
+    "como_usar": "<SeloMedalha variante=\"discreta\" numero=\"13\" ordinal rotulo=\"SALÁRIO\" />",
+    "testado": true
+  },
+  {
     "id": "legendas_tipografia.kinetic-typography",
     "nome": "Kinetic Typography",
     "categoria": "legendas_tipografia",
@@ -7115,6 +7155,26 @@
     "testado": false
   },
   {
+    "id": "audio.trilha-de-suspense-noticia-sintetizada",
+    "nome": "Trilha de suspense/notícia sintetizada",
+    "categoria": "audio",
+    "categoria_nome": "Narração, música e pós-produção de áudio",
+    "tipo": "audio",
+    "motores": [
+      "ffmpeg"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "scripts/trilha_noticia.py",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "Trilha original sem direitos de terceiros: pad grave em ré menor, tique-taque de relógio, pulso de baixo em colcheias, arpejo de tensão, impactos/whooshes do estúdio nas trocas de cena, riser e acorde-sino na assinatura.",
+    "como_usar": "python3 scripts/trilha_noticia.py saida.wav --duracao 16 --bpm 120 --cenas 0,3,7,11 --selo 1.5 --riser 10 --final 13.5",
+    "testado": true
+  },
+  {
     "id": "automacao_ia.ai-auto-edit",
     "nome": "AI Auto Edit",
     "categoria": "automacao_ia",
@@ -8289,6 +8349,26 @@
     "descricao": "Stories 9:16 de 15 s com CTA.",
     "como_usar": "",
     "testado": false
+  },
+  {
+    "id": "templates.plantao-noticia-informativo-juridico-9-16",
+    "nome": "Plantão Notícia (informativo jurídico 9:16)",
+    "categoria": "templates",
+    "categoria_nome": "Modelos e formatos",
+    "tipo": "template",
+    "motores": [
+      "remotion"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "projetos/remotion-base/src/composicoes/PlantaoNoticia.tsx",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "Informativo estilo notícia 100% motion no padrão visual do perfil (marinho/dourado, serifa + Montserrat): gancho com CTPS 3D e cédulas, cartões de data com filete dourado, bloco de atenção/fonte, letreiro PLANTÃO e assinatura com logo. Fundo: texto legal em marca d'água + foco de luz.",
+    "como_usar": "npx remotion render src/index.ts PlantaoNoticia out/x.mp4 --props=props.json (props: rotulo, titulo[], subtitulo, datas[2], atencao, ticker[], arroba, site, oab, trilha)",
+    "testado": true
   },
   {
     "id": "infraestrutura.multitrack-timeline",
