@@ -7,6 +7,7 @@ import { Vitrine } from "./composicoes/Vitrine";
 import { ReelsJuridico, PropsReelsJuridico } from "./composicoes/ReelsJuridico";
 import { TransicaoShader, PropsTransicaoShader } from "./componentes/TransicaoShader";
 import { AberturaYoutube, EncerramentoYoutube } from "./composicoes/YoutubeAberturaEncerramento";
+import { PlantaoNoticia, plantaoPadrao, DURACAO_PLANTAO } from "./composicoes/PlantaoNoticia";
 
 const padraoTransicao: PropsTransicaoShader = {
   videoA: "exemplo-a.mp4", videoB: "exemplo-b.mp4", shader: "whip-pan",
@@ -51,6 +52,9 @@ export const RemotionRoot: React.FC = () => (
         return { durationInFrames: Math.round(props.duracaoSegundos * 30), props: { ...props, legendas } };
       }}
     />
+
+    {/* Informativo estilo notícia (9:16), 100% motion, padrão visual do perfil do escritório. Props: ver plantaoPadrao */}
+    <Composition id="PlantaoNoticia" component={PlantaoNoticia} durationInFrames={DURACAO_PLANTAO} fps={30} width={1080} height={1920} defaultProps={plantaoPadrao} />
 
     {/* Abertura e encerramento de canal (16:9), sem marcas de terceiros */}
     <Composition id="AberturaYoutube" component={AberturaYoutube} durationInFrames={120} fps={30} width={1920} height={1080}

@@ -18,3 +18,5 @@ projetos/hf-biblioteca/vendor/
 projetos/hf-biblioteca/_render-*.html
 projetos/hf-biblioteca/renders/
 projetos/hf-biblioteca/node_modules/
+# Trilhas geradas (recriar com scripts/trilha_noticia.py)
+projetos/remotion-base/public/audio/
