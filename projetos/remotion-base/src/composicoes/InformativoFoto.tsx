@@ -26,6 +26,9 @@ export type PropsInformativoFoto = {
   arroba: string;
   oab: string;
   trilha?: string;
+  tempos?: Partial<Tempos>; // em frames (30 fps); padrão alinhado à trilha_noticia
+  chamadaNoFinal?: boolean; // mostra "salve e compartilhe" na assinatura em vez de no meio
+  extras?: React.ReactNode; // camadas extras sobre a foto (ex.: balão de áudio, legendas)
 };
 
 export const informativoFotoPadrao: PropsInformativoFoto = {
@@ -44,7 +47,8 @@ export const informativoFotoPadrao: PropsInformativoFoto = {
   trilha: "audio/foto-trilha.wav",
 };
 
-const T = { item1: 90, item2: 210, chamada: 330, final: 405, total: 480 };
+export type Tempos = { item1: number; item2: number; obs: number; chamada: number; final: number; total: number; punches: number[] };
+const T: Tempos = { item1: 90, item2: 210, obs: 240, chamada: 330, final: 405, total: 480, punches: [0, 90, 210, 330] };
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ouro = "#e0b96c";
 const ouroClaro = "#f5dea6";
@@ -67,11 +71,11 @@ const Rico: React.FC<{ texto: string }> = ({ texto }) => (
 );
 
 /** Câmera: push-in contínuo + "punch" curto em cada troca de cena + tremor suave de mão. */
-const useCamera = () => {
+const useCamera = (T: Tempos) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const base = interpolate(frame, [0, T.final], [1.0, 1.1], cl);
-  const punch = [0, T.item1, T.item2, T.chamada].reduce((acc, t) => {
+  const punch = T.punches.reduce((acc, t) => {
     const s = spring({ frame: frame - t, fps, config: { damping: 18, stiffness: 220 } });
     return acc + (frame >= t ? 0.045 * (1 - s) : 0);
   }, 0);
@@ -81,8 +85,8 @@ const useCamera = () => {
   return { escala: base + punch, x, y, r };
 };
 
-const Foto: React.FC<{ p: PropsInformativoFoto; escurecer: number }> = ({ p, escurecer }) => {
-  const cam = useCamera();
+const Foto: React.FC<{ p: PropsInformativoFoto; escurecer: number; T: Tempos }> = ({ p, escurecer, T }) => {
+  const cam = useCamera(T);
   const topoNitida = 560; // a foto nítida começa aqui (largura total, sem cortar o assunto)
   const alturaNitida = 1080 * (2400 / 1966);
   return (
@@ -130,11 +134,11 @@ const Titulo: React.FC<{ linhas: string[]; saida: number }> = ({ linhas, saida }
   );
 };
 
-const Itens: React.FC<{ itens: ItemInformativo[]; observacao?: string; saida: number }> = ({ itens, observacao, saida }) => {
+const Itens: React.FC<{ itens: ItemInformativo[]; observacao?: string; saida: number; T: Tempos }> = ({ itens, observacao, saida, T }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const inicios = [T.item1, T.item2];
-  const tObs = interpolate(frame, [T.item2 + 30, T.item2 + 44], [0, 1], { ...cl, easing: curvas.saida });
+  const tObs = interpolate(frame, [T.obs, T.obs + 14], [0, 1], { ...cl, easing: curvas.saida });
   return (
     <div style={{ position: "absolute", top: 438, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, opacity: 1 - saida }}>
       {itens.map((it, i) => {
@@ -165,13 +169,13 @@ const IconeSalvar: React.FC = () => (
   </svg>
 );
 
-const Chamada: React.FC<{ texto: string; fonte: string }> = ({ texto, fonte }) => {
+const Chamada: React.FC<{ texto: string; fonte: string; T: Tempos; topo?: number; semSaida?: boolean }> = ({ texto, fonte, T, topo = 1378, semSaida }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame - T.chamada, fps, config: { damping: 12, stiffness: 180 } });
-  const saida = interpolate(frame, [T.final - 6, T.final + 4], [0, 1], cl);
+  const saida = semSaida ? 0 : interpolate(frame, [T.final - 6, T.final + 4], [0, 1], cl);
   return (
-    <div style={{ position: "absolute", top: 1378, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, opacity: Math.min(1, s * 1.5) * (1 - saida), transform: `translateY(${(1 - s) * 60}px)` }}>
+    <div style={{ position: "absolute", top: topo, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, opacity: Math.min(1, s * 1.5) * (1 - saida), transform: `translateY(${(1 - s) * 60}px)` }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 30px", borderRadius: 60, background: `linear-gradient(90deg, ${ouro}, ${ouroClaro})`, boxShadow: "0 12px 30px rgba(0,0,0,.5)" }}>
         <IconeSalvar />
         <span style={{ fontFamily: sans, fontWeight: 900, fontSize: 34, letterSpacing: 2, color: "#10162e" }}>{texto}</span>
@@ -189,7 +193,7 @@ const IconeInstagram: React.FC<{ tamanho: number }> = ({ tamanho }) => (
   </svg>
 );
 
-const Assinatura: React.FC<{ p: PropsInformativoFoto }> = ({ p }) => {
+const Assinatura: React.FC<{ p: PropsInformativoFoto; T: Tempos }> = ({ p, T }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const f = frame - T.final;
@@ -211,20 +215,23 @@ const Assinatura: React.FC<{ p: PropsInformativoFoto }> = ({ p }) => {
 
 export const InformativoFoto: React.FC<PropsInformativoFoto> = (p) => {
   const frame = useCurrentFrame();
+  const T: Tempos = { ...TEMPOS_PADRAO, ...(p.tempos ?? {}) };
   const saidaTextos = interpolate(frame, [T.final - 6, T.final + 4], [0, 1], cl);
   const escurecer = interpolate(frame, [T.final - 6, T.final + 10], [0, 0.78], { ...cl, easing: curvas.suave });
   const logoTopo = interpolate(frame, [2, 14], [0, 1], cl) * (1 - saidaTextos);
   const flash = interpolate(frame, [0, 2, 8], [0.9, 0.6, 0], cl);
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <Foto p={p} escurecer={escurecer} />
+      <Foto p={p} escurecer={escurecer} T={T} />
       <div style={{ position: "absolute", top: 120, width: "100%", display: "flex", justifyContent: "center", opacity: logoTopo }}>
         <Img src={staticFile("marca/logo-branca.png")} style={{ width: 210, filter: "drop-shadow(0 2px 6px rgba(0,0,0,.6))" }} />
       </div>
       <Titulo linhas={p.titulo} saida={saidaTextos} />
-      <Itens itens={p.itens} observacao={p.observacao} saida={saidaTextos} />
-      {frame >= T.chamada && <Chamada texto={p.chamada} fonte={p.fonte} />}
-      {frame >= T.final && <Assinatura p={p} />}
+      <Itens itens={p.itens} observacao={p.observacao} saida={saidaTextos} T={T} />
+      {p.extras}
+      {!p.chamadaNoFinal && frame >= T.chamada && <Chamada texto={p.chamada} fonte={p.fonte} T={T} />}
+      {frame >= T.final && <Assinatura p={p} T={T} />}
+      {p.chamadaNoFinal && frame >= T.final + 14 && <Chamada texto={p.chamada} fonte={p.fonte} T={{ ...T, chamada: T.final + 14 }} topo={1330} semSaida />}
       <Vinheta intensidade={0.35} />
       <GraoFilme opacidade={0.04} />
       <AbsoluteFill style={{ backgroundColor: "#fff", opacity: flash, pointerEvents: "none" }} />
@@ -233,4 +240,5 @@ export const InformativoFoto: React.FC<PropsInformativoFoto> = (p) => {
   );
 };
 
+export const TEMPOS_PADRAO = T;
 export const DURACAO_INFORMATIVO_FOTO = T.total;

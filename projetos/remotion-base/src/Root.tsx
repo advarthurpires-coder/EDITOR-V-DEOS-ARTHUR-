@@ -9,6 +9,7 @@ import { TransicaoShader, PropsTransicaoShader } from "./componentes/TransicaoSh
 import { AberturaYoutube, EncerramentoYoutube } from "./composicoes/YoutubeAberturaEncerramento";
 import { PlantaoNoticia, plantaoPadrao, DURACAO_PLANTAO } from "./composicoes/PlantaoNoticia";
 import { InformativoFoto, informativoFotoPadrao, DURACAO_INFORMATIVO_FOTO } from "./composicoes/InformativoFoto";
+import { ReelsAudioWhats, reelsAudioWhatsPadrao, DURACAO_REELS_AUDIO } from "./composicoes/ReelsAudioWhats";
 
 const padraoTransicao: PropsTransicaoShader = {
   videoA: "exemplo-a.mp4", videoB: "exemplo-b.mp4", shader: "whip-pan",
@@ -59,6 +60,9 @@ export const RemotionRoot: React.FC = () => (
 
     {/* Informativo realista sobre FOTO (9:16): título + itens/datas, câmera viva, assinatura. Props: ver informativoFotoPadrao */}
     <Composition id="InformativoFoto" component={InformativoFoto} durationInFrames={DURACAO_INFORMATIVO_FOTO} fps={30} width={1080} height={1920} defaultProps={informativoFotoPadrao} />
+
+    {/* InformativoFoto + balão de áudio estilo WhatsApp tocando, legendas e emojis (áudio mixado fora, no FFmpeg) */}
+    <Composition id="ReelsAudioWhats" component={ReelsAudioWhats} durationInFrames={DURACAO_REELS_AUDIO} fps={30} width={1080} height={1920} defaultProps={reelsAudioWhatsPadrao} />
 
     {/* Abertura e encerramento de canal (16:9), sem marcas de terceiros */}
     <Composition id="AberturaYoutube" component={AberturaYoutube} durationInFrames={120} fps={30} width={1920} height={1080}

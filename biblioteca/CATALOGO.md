@@ -2,7 +2,7 @@
 
 > Gerado de `biblioteca/catalogo.json` por `python3 scripts/catalogo.py --md`. Não edite à mão.
 
-**392 recursos** · ✅ 203 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
+**395 recursos** · ✅ 206 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
 
 | | Estado | Significado |
 |---|---|---|
@@ -236,7 +236,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Interfaces, mockups e composições (`interfaces_mockups`)
 
-✅ 12 · 🧪 1 · 🔌 7 · 📋 10
+✅ 13 · 🧪 1 · 🔌 7 · 📋 10
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -270,6 +270,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | 📋 | **Video Card** | Cartão de vídeo com título e miniatura animados. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | ✅ | **Comment CTA** | Comentário/CTA pedindo interação. | hyperframes, remotion | `python3 scripts/blocos.py variaveis cta-close → python3 scripts/blocos.py renderizar cta-close saida.mp4 --var …` |
 | ✅ | **Checklist UI** | Checklist em estilo de interface. | hyperframes, remotion | `python3 scripts/blocos.py renderizar marker-checklist-card saida.mp4 --var top=… \| python3 scripts/blocos.py sobrepor video.mp4 marker-checklist-card saida.mp4 --inicio 1` |
+| ✅ | **Balão de áudio do WhatsApp tocando** | Mensagem de voz estilo WhatsApp (tema escuro) sincronizada ao áudio: avatar com microfone, pausa/play, ondas reais do áudio com parte tocada em azul, marcador, tempo decorrido, hora e ✓✓. | remotion | `<BalaoAudioWhats inicio={0} duracao={17.2} ondas={[...]} hora="18:28" /> (ondas: RMS do áudio em N barras, 0–1)` |
 
 ## Cortes e técnicas de montagem (`montagem`)
 
@@ -374,7 +375,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Narração, música e pós-produção de áudio (`audio`)
 
-✅ 17 · 🧪 0 · 🔌 0 · 📋 10
+✅ 18 · 🧪 0 · 🔌 0 · 📋 10
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -405,6 +406,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | ✅ | **De-esser** | Reduz sibilância (S, Ç, X) da voz. | ffmpeg, whisper | `python3 scripts/estudio.py audio entrada.mp4 saida.mp4 --deesser` |
 | 📋 | **Voice Isolation** | Isola a voz do fundo (música/ruído). | ffmpeg, whisper | `FFmpeg arnndn exige arquivo de modelo (não instalado)` — Especificação para futura implementação; não presumir que o efeito já execute. |
 | ✅ | **Trilha de suspense/notícia sintetizada** | Trilha original sem direitos de terceiros: pad grave em ré menor, tique-taque de relógio, pulso de baixo em colcheias, arpejo de tensão, impactos/whooshes do estúdio nas trocas de cena, riser e acorde-sino na assinatura. | ffmpeg | `python3 scripts/trilha_noticia.py saida.wav --duracao 16 --bpm 120 --cenas 0,3,7,11 --selo 1.5 --riser 10 --final 13.5` |
+| ✅ | **Trilha divertida sintetizada** | Tema cômico original 'oom-pah' (tuba staccato, pizzicato, marimba, bloquinho e chocalho) em dó maior, feito para ficar baixo sob voz. | ffmpeg | `python3 scripts/trilha_divertida.py saida.wav --duracao 20 --bpm 112` |
 
 ## Automação de edição com IA (`automacao_ia`)
 
@@ -441,7 +443,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Modelos e formatos (`templates`)
 
-✅ 10 · 🧪 0 · 🔌 0 · 📋 18
+✅ 11 · 🧪 0 · 🔌 0 · 📋 18
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -473,6 +475,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | 📋 | **Social Story** | Stories 9:16 de 15 s com CTA. | remotion, hyperframes | Especificação para futura implementação; não presumir que o efeito já execute. |
 | ✅ | **Plantão Notícia (informativo jurídico 9:16)** | Informativo estilo notícia 100% motion no padrão visual do perfil (marinho/dourado, serifa + Montserrat): gancho com CTPS 3D e cédulas, cartões de data com filete dourado, bloco de atenção/fonte, letreiro PLANTÃO e assinatura com logo. Fundo: texto legal em marca d'água + foco de luz. | remotion | `npx remotion render src/index.ts PlantaoNoticia out/x.mp4 --props=props.json (props: rotulo, titulo[], subtitulo, datas[2], atencao, ticker[], arroba, site, oab, trilha)` |
 | ✅ | **Informativo sobre foto (realista 9:16)** | Reels realista a partir de UMA foto: foto nítida inteira na parte de baixo + a mesma foto desfocada no topo, câmera viva (push-in, punch nas trocas, tremor leve), título forte com contorno, itens/datas com marca dourada, observação, chamada 'salve' com fonte e assinatura com logo/@/OAB. | remotion | `npx remotion render src/index.ts InformativoFoto out/x.mp4 --props=props.json (props: foto, focoY, titulo[], itens[{destaque,texto}], observacao, chamada, fonte, arroba, oab, trilha)` |
+| ✅ | **Reels com áudio de WhatsApp (humor + informativo)** | InformativoFoto + balão de voz tocando, legendas frase a frase com palavra destacada (amarelo/vermelho), emojis de risada pulando e crédito do autor do áudio; áudio mixado no FFmpeg (voz + trilha divertida com ducking). | remotion, ffmpeg | `npx remotion render src/index.ts ReelsAudioWhats out/x.mp4 --muted; mixar voz+trilha (sidechaincompress) e juntar com ffmpeg` |
 
 ## Ferramentas do estúdio (`infraestrutura`)
 

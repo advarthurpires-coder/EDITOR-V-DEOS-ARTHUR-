@@ -10,3 +10,4 @@ export * from "./MaquinaEscrever";
 export * from "./TransicaoShader";
 export * from "./CarteiraTrabalho";
 export * from "./SeloMedalha";
+export * from "./BalaoAudioWhats";

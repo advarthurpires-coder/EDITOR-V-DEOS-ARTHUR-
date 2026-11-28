@@ -123,3 +123,12 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   Texto estilo Reels: Montserrat 900 com contorno por `text-shadow` múltiplo. Foto fornecida pelo cliente fica em
   `public/fotos/` (não versionada); confirmar licença com o usuário antes de usar imagem de terceiros.
   Lição geral: perguntar cedo se o usuário quer **motion** ou **realista** — a referência enviada é o melhor indício.
+- **Versão com áudio de humor (`ReelsAudioWhats`)**: áudio de terceiro (@vamoszapear, TikTok) usado com autorização
+  declarada pelo Dr. Arthur + crédito "Áudio: @vamoszapear" no vídeo. Cortar a vinheta sonora do TikTok no fim (~17,6 s).
+  **Transcrição sem Whisper** (huggingface bloqueado): ler as legendas queimadas do vídeo de origem — `fps=5,crop` na
+  faixa da legenda + `drawtext=%{pts\:hms}` e montar folhas de 5×10 quadros; dá tempos com precisão de ~0,2 s.
+  Ondas do balão = RMS do áudio em 46 barras (numpy). Emoji colorido funciona no Chrome headless com
+  `font-family: 'Noto Color Emoji'` (fonte já instalada).
+  **Mixagem**: voz `loudnorm I=-15`; trilha `loudnorm I=-29` (~11 dB abaixo) + `sidechaincompress` pela voz;
+  volume da trilha sobe na assinatura com `volume='if(gt(t,T),...)':eval=frame`; render Remotion com `--muted` e
+  `-map 0:v -map 1:a` no FFmpeg. `loudnorm` de passagem única em 20 s deu −15 LUFS (aceitável; 2 passagens se precisar).

@@ -4829,6 +4829,26 @@
     "testado": true
   },
   {
+    "id": "interfaces_mockups.balao-de-audio-do-whatsapp-tocando",
+    "nome": "Balão de áudio do WhatsApp tocando",
+    "categoria": "interfaces_mockups",
+    "categoria_nome": "Interfaces, mockups e composições",
+    "tipo": "composicao",
+    "motores": [
+      "remotion"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "projetos/remotion-base/src/componentes/BalaoAudioWhats.tsx",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "Mensagem de voz estilo WhatsApp (tema escuro) sincronizada ao áudio: avatar com microfone, pausa/play, ondas reais do áudio com parte tocada em azul, marcador, tempo decorrido, hora e ✓✓.",
+    "como_usar": "<BalaoAudioWhats inicio={0} duracao={17.2} ondas={[...]} hora=\"18:28\" /> (ondas: RMS do áudio em N barras, 0–1)",
+    "testado": true
+  },
+  {
     "id": "montagem.jump-cut",
     "nome": "Jump Cut",
     "categoria": "montagem",
@@ -7175,6 +7195,26 @@
     "testado": true
   },
   {
+    "id": "audio.trilha-divertida-sintetizada",
+    "nome": "Trilha divertida sintetizada",
+    "categoria": "audio",
+    "categoria_nome": "Narração, música e pós-produção de áudio",
+    "tipo": "audio",
+    "motores": [
+      "ffmpeg"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "scripts/trilha_divertida.py",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "Tema cômico original 'oom-pah' (tuba staccato, pizzicato, marimba, bloquinho e chocalho) em dó maior, feito para ficar baixo sob voz.",
+    "como_usar": "python3 scripts/trilha_divertida.py saida.wav --duracao 20 --bpm 112",
+    "testado": true
+  },
+  {
     "id": "automacao_ia.ai-auto-edit",
     "nome": "AI Auto Edit",
     "categoria": "automacao_ia",
@@ -8388,6 +8428,27 @@
     "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
     "descricao": "Reels realista a partir de UMA foto: foto nítida inteira na parte de baixo + a mesma foto desfocada no topo, câmera viva (push-in, punch nas trocas, tremor leve), título forte com contorno, itens/datas com marca dourada, observação, chamada 'salve' com fonte e assinatura com logo/@/OAB.",
     "como_usar": "npx remotion render src/index.ts InformativoFoto out/x.mp4 --props=props.json (props: foto, focoY, titulo[], itens[{destaque,texto}], observacao, chamada, fonte, arroba, oab, trilha)",
+    "testado": true
+  },
+  {
+    "id": "templates.reels-com-audio-de-whatsapp-humor-informativo",
+    "nome": "Reels com áudio de WhatsApp (humor + informativo)",
+    "categoria": "templates",
+    "categoria_nome": "Modelos e formatos",
+    "tipo": "template",
+    "motores": [
+      "remotion",
+      "ffmpeg"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "projetos/remotion-base/src/composicoes/ReelsAudioWhats.tsx",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "InformativoFoto + balão de voz tocando, legendas frase a frase com palavra destacada (amarelo/vermelho), emojis de risada pulando e crédito do autor do áudio; áudio mixado no FFmpeg (voz + trilha divertida com ducking).",
+    "como_usar": "npx remotion render src/index.ts ReelsAudioWhats out/x.mp4 --muted; mixar voz+trilha (sidechaincompress) e juntar com ffmpeg",
     "testado": true
   },
   {
