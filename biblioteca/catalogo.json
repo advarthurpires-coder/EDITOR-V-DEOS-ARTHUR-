@@ -8371,6 +8371,26 @@
     "testado": true
   },
   {
+    "id": "templates.informativo-sobre-foto-realista-9-16",
+    "nome": "Informativo sobre foto (realista 9:16)",
+    "categoria": "templates",
+    "categoria_nome": "Modelos e formatos",
+    "tipo": "template",
+    "motores": [
+      "remotion"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "projetos/remotion-base/src/composicoes/InformativoFoto.tsx",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "Reels realista a partir de UMA foto: foto nítida inteira na parte de baixo + a mesma foto desfocada no topo, câmera viva (push-in, punch nas trocas, tremor leve), título forte com contorno, itens/datas com marca dourada, observação, chamada 'salve' com fonte e assinatura com logo/@/OAB.",
+    "como_usar": "npx remotion render src/index.ts InformativoFoto out/x.mp4 --props=props.json (props: foto, focoY, titulo[], itens[{destaque,texto}], observacao, chamada, fonte, arroba, oab, trilha)",
+    "testado": true
+  },
+  {
     "id": "infraestrutura.multitrack-timeline",
     "nome": "Multitrack Timeline",
     "categoria": "infraestrutura",

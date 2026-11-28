@@ -20,3 +20,5 @@ projetos/hf-biblioteca/renders/
 projetos/hf-biblioteca/node_modules/
 # Trilhas geradas (recriar com scripts/trilha_noticia.py)
 projetos/remotion-base/public/audio/
+# Fotos de terceiros/licenciadas usadas em vídeos (não versionar)
+projetos/remotion-base/public/fotos/

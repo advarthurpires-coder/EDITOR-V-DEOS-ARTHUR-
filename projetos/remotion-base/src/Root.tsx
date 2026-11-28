@@ -8,6 +8,7 @@ import { ReelsJuridico, PropsReelsJuridico } from "./composicoes/ReelsJuridico";
 import { TransicaoShader, PropsTransicaoShader } from "./componentes/TransicaoShader";
 import { AberturaYoutube, EncerramentoYoutube } from "./composicoes/YoutubeAberturaEncerramento";
 import { PlantaoNoticia, plantaoPadrao, DURACAO_PLANTAO } from "./composicoes/PlantaoNoticia";
+import { InformativoFoto, informativoFotoPadrao, DURACAO_INFORMATIVO_FOTO } from "./composicoes/InformativoFoto";
 
 const padraoTransicao: PropsTransicaoShader = {
   videoA: "exemplo-a.mp4", videoB: "exemplo-b.mp4", shader: "whip-pan",
@@ -55,6 +56,9 @@ export const RemotionRoot: React.FC = () => (
 
     {/* Informativo estilo notícia (9:16), 100% motion, padrão visual do perfil do escritório. Props: ver plantaoPadrao */}
     <Composition id="PlantaoNoticia" component={PlantaoNoticia} durationInFrames={DURACAO_PLANTAO} fps={30} width={1080} height={1920} defaultProps={plantaoPadrao} />
+
+    {/* Informativo realista sobre FOTO (9:16): título + itens/datas, câmera viva, assinatura. Props: ver informativoFotoPadrao */}
+    <Composition id="InformativoFoto" component={InformativoFoto} durationInFrames={DURACAO_INFORMATIVO_FOTO} fps={30} width={1080} height={1920} defaultProps={informativoFotoPadrao} />
 
     {/* Abertura e encerramento de canal (16:9), sem marcas de terceiros */}
     <Composition id="AberturaYoutube" component={AberturaYoutube} durationInFrames={120} fps={30} width={1920} height={1080}

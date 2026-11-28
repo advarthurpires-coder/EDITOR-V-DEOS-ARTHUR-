@@ -2,7 +2,7 @@
 
 > Gerado de `biblioteca/catalogo.json` por `python3 scripts/catalogo.py --md`. Não edite à mão.
 
-**391 recursos** · ✅ 202 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
+**392 recursos** · ✅ 203 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
 
 | | Estado | Significado |
 |---|---|---|
@@ -441,7 +441,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Modelos e formatos (`templates`)
 
-✅ 9 · 🧪 0 · 🔌 0 · 📋 18
+✅ 10 · 🧪 0 · 🔌 0 · 📋 18
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -472,6 +472,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | 📋 | **Interview Highlights** | Melhores momentos de entrevista com tarjas e legendas. | remotion, hyperframes | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Social Story** | Stories 9:16 de 15 s com CTA. | remotion, hyperframes | Especificação para futura implementação; não presumir que o efeito já execute. |
 | ✅ | **Plantão Notícia (informativo jurídico 9:16)** | Informativo estilo notícia 100% motion no padrão visual do perfil (marinho/dourado, serifa + Montserrat): gancho com CTPS 3D e cédulas, cartões de data com filete dourado, bloco de atenção/fonte, letreiro PLANTÃO e assinatura com logo. Fundo: texto legal em marca d'água + foco de luz. | remotion | `npx remotion render src/index.ts PlantaoNoticia out/x.mp4 --props=props.json (props: rotulo, titulo[], subtitulo, datas[2], atencao, ticker[], arroba, site, oab, trilha)` |
+| ✅ | **Informativo sobre foto (realista 9:16)** | Reels realista a partir de UMA foto: foto nítida inteira na parte de baixo + a mesma foto desfocada no topo, câmera viva (push-in, punch nas trocas, tremor leve), título forte com contorno, itens/datas com marca dourada, observação, chamada 'salve' com fonte e assinatura com logo/@/OAB. | remotion | `npx remotion render src/index.ts InformativoFoto out/x.mp4 --props=props.json (props: foto, focoY, titulo[], itens[{destaque,texto}], observacao, chamada, fonte, arroba, oab, trilha)` |
 
 ## Ferramentas do estúdio (`infraestrutura`)
 

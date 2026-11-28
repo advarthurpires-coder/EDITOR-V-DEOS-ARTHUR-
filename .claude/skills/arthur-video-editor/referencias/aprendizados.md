@@ -116,3 +116,10 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   O valor "100" precisa ficar no lado **visível** da cédula (as da direita cobrem o lado direito das da esquerda).
 - **Ordinal "º" na Playfair** fica desproporcional → compor com "o" menor + traço (SVG/flex).
 - **Trilha**: `scripts/trilha_noticia.py` gera em ~3 s; −18,6 LUFS antes do export (normalizar para −14 no `exportar`).
+- **Motion recusado → versão realista** (`InformativoFoto`): o Dr. Arthur preferiu o formato da referência original
+  (foto real + título forte + lista de datas). Para foto quase quadrada em 9:16 sem cortar o assunto: foto nítida em
+  largura total na parte de baixo (borda superior esfumada com `mask-image`) + mesma foto com `blur(38px)` escurecida
+  preenchendo o topo, onde fica o texto. Pré-escalar a foto com Lanczos + `unsharp` leve (FFmpeg) antes do Remotion.
+  Texto estilo Reels: Montserrat 900 com contorno por `text-shadow` múltiplo. Foto fornecida pelo cliente fica em
+  `public/fotos/` (não versionada); confirmar licença com o usuário antes de usar imagem de terceiros.
+  Lição geral: perguntar cedo se o usuário quer **motion** ou **realista** — a referência enviada é o melhor indício.
