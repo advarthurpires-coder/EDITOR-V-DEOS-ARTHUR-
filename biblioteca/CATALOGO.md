@@ -2,7 +2,7 @@
 
 > Gerado de `biblioteca/catalogo.json` por `python3 scripts/catalogo.py --md`. Não edite à mão.
 
-**388 recursos** · ✅ 199 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
+**390 recursos** · ✅ 200 implementados · 🧪 8 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
 
 | | Estado | Significado |
 |---|---|---|
@@ -163,7 +163,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Efeitos visuais e composição (`vfx`)
 
-✅ 18 · 🧪 0 · 🔌 0 · 📋 13
+✅ 19 · 🧪 1 · 🔌 0 · 📋 13
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -198,6 +198,8 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | ✅ | **Light Rays** | Raios de luz volumétricos. | ffmpeg, hyperframes, remotion | `python3 scripts/blocos.py renderizar godrays saida.mp4 \| python3 scripts/blocos.py sobrepor video.mp4 godrays saida.mp4 --inicio 1` |
 | 📋 | **Digital Distortion** | Distorção digital da imagem (glitch, scan). | ffmpeg, remotion | `hyperframes add scan-band (texto) \| hyperframes add glitch (transição)` — Especificação para futura implementação; não presumir que o efeito já execute. |
 | ✅ | **Foto: Fundo Long Exposure por Referência** | Transfere o efeito de fundo (rastros de luz/long exposure) de uma foto de referência para a foto original, mantendo a pessoa com os pixels originais: segmentação (rembg/birefnet), alinhamento SIFT, casamento de cor do fundo, preenchimento espelhado da franja e descontaminação da borda. | python, opencv, rembg | `python3 scripts/foto_fundo.py original.jpg referencia.jpg saida.png --horizonte Y0 Y1` |
+| ✅ | **Foto: Rastros de Luz Procedurais (Long Exposure)** | Gera rastros de luz de tráfego no fundo de uma foto noturna sem IA generativa: retas pelo ponto de fuga da via, núcleo/halo/bloom, reflexo no asfalto molhado, oclusão por pessoa/postes/gradil, asfalto escurecido e grade Lab; a pessoa mantém os pixels originais. Seed diferente = tráfego diferente (séries). | python, opencv, rembg | `python3 scripts/foto_rastros.py foto.jpg saida.png --config cena.json --grade biblioteca/grades/long-exposure-noturno.json --asfalto 1.0` |
+| 🧪 | **Foto: Remoção de Veículo em Movimento (LaMa)** | Apaga veículos atrás da pessoa antes de simular exposição longa: inpainting LaMa em duas etapas (fundo distante e asfalto), correção de cor do asfalto e gradil redesenhado. Exemplo com coordenadas fixas de uma foto; adaptar polígonos para outras. | python, opencv, torch | `python3 projetos/fotos-long-exposure/remover_moto_cena_A.py foto.jpg mascara.png chapa.png` — Demonstração em código (ex.: ArthurShowcase); não é componente genérico. |
 
 ## Estilos de edição (`estilos`)
 

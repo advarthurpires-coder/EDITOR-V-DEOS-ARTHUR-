@@ -8,7 +8,7 @@ Responder sempre em português.
 (`.claude/skills/arthur-video-editor/SKILL.md`): procedimento obrigatório, regra de honestidade
 (implementado / exemplo executável / integração nativa / catalogado), escolha de ferramenta, padrão de qualidade e revisão visual.
 
-- Biblioteca: `biblioteca/catalogo.json` (388 recursos) e `biblioteca/presets.json` (14 presets) · legível em `biblioteca/CATALOGO.md`
+- Biblioteca: `biblioteca/catalogo.json` (390 recursos) e `biblioteca/presets.json` (14 presets) · legível em `biblioteca/CATALOGO.md`
 - Pesquisa: `python3 scripts/catalogo.py --resumo` · `--buscar "termo" [--status implementado]` · `--preset <id>`
 - Kit FFmpeg: `python3 scripts/estudio.py -h` (atalhos simples: `bash scripts/efeitos-ffmpeg.sh`)
 - Blocos HyperFrames (~450, offline): `python3 scripts/blocos.py -h` · ferramentas de projeto: `python3 scripts/projeto.py -h`

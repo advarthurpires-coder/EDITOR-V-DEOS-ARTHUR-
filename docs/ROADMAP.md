@@ -2,7 +2,7 @@
 
 ## Entregue nesta etapa
 - [x] Skill de projeto para Claude e instrução de ativação em `CLAUDE.md`
-- [x] Catálogo de 388 recursos por 14 categorias
+- [x] Catálogo de 390 recursos por 14 categorias
 - [x] 14 presets de direção visual
 - [x] Ferramenta de consulta/validação de catálogo com testes
 - [x] Showcase Remotion com motions iniciais e registro como composição `ArthurShowcase`

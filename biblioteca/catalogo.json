@@ -3511,6 +3511,50 @@
     "testado": true
   },
   {
+    "id": "vfx.foto-rastros-de-luz-procedurais-long-exposure",
+    "nome": "Foto: Rastros de Luz Procedurais (Long Exposure)",
+    "categoria": "vfx",
+    "categoria_nome": "Efeitos visuais e composição",
+    "tipo": "vfx",
+    "motores": [
+      "python",
+      "opencv",
+      "rembg"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "scripts/foto_rastros.py",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "Gera rastros de luz de tráfego no fundo de uma foto noturna sem IA generativa: retas pelo ponto de fuga da via, núcleo/halo/bloom, reflexo no asfalto molhado, oclusão por pessoa/postes/gradil, asfalto escurecido e grade Lab; a pessoa mantém os pixels originais. Seed diferente = tráfego diferente (séries).",
+    "como_usar": "python3 scripts/foto_rastros.py foto.jpg saida.png --config cena.json --grade biblioteca/grades/long-exposure-noturno.json --asfalto 1.0",
+    "testado": true
+  },
+  {
+    "id": "vfx.foto-remocao-de-veiculo-em-movimento-lama",
+    "nome": "Foto: Remoção de Veículo em Movimento (LaMa)",
+    "categoria": "vfx",
+    "categoria_nome": "Efeitos visuais e composição",
+    "tipo": "vfx",
+    "motores": [
+      "python",
+      "opencv",
+      "torch"
+    ],
+    "status": "exemplo_executavel",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "projetos/fotos-long-exposure/remover_moto_cena_A.py",
+    "observacao": "Demonstração em código (ex.: ArthurShowcase); não é componente genérico.",
+    "descricao": "Apaga veículos atrás da pessoa antes de simular exposição longa: inpainting LaMa em duas etapas (fundo distante e asfalto), correção de cor do asfalto e gradil redesenhado. Exemplo com coordenadas fixas de uma foto; adaptar polígonos para outras.",
+    "como_usar": "python3 projetos/fotos-long-exposure/remover_moto_cena_A.py foto.jpg mascara.png chapa.png",
+    "testado": false
+  },
+  {
     "id": "estilos.cinematic-editing",
     "nome": "Cinematic Editing",
     "categoria": "estilos",

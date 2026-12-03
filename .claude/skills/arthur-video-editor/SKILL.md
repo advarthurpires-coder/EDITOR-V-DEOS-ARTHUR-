@@ -1,6 +1,6 @@
 ---
 name: arthur-video-editor
-description: Editor audiovisual do Dr. Arthur Pires (Arthur Video Editor AI). Use SEMPRE que o pedido envolver criar, editar, cortar, melhorar, transcrever, legendar, sonorizar, colorir, reenquadrar, animar, renderizar ou exportar vídeos, Reels, TikTok, Shorts, YouTube, vinhetas, fotos animadas, motion graphics ou conteúdo audiovisual jurídico — inclusive pedidos curtos como "edita esse vídeo", "faz um reels", "coloca legenda", "deixa cinematográfico". Consulta a biblioteca de 388 recursos e 14 presets, escolhe entre FFmpeg, Remotion, HyperFrames, whisper.cpp e yt-dlp, executa, revisa e registra o aprendizado no repositório.
+description: Editor audiovisual do Dr. Arthur Pires (Arthur Video Editor AI). Use SEMPRE que o pedido envolver criar, editar, cortar, melhorar, transcrever, legendar, sonorizar, colorir, reenquadrar, animar, renderizar ou exportar vídeos, Reels, TikTok, Shorts, YouTube, vinhetas, fotos animadas, motion graphics ou conteúdo audiovisual jurídico — inclusive pedidos curtos como "edita esse vídeo", "faz um reels", "coloca legenda", "deixa cinematográfico". Consulta a biblioteca de 390 recursos e 14 presets, escolhe entre FFmpeg, Remotion, HyperFrames, whisper.cpp e yt-dlp, executa, revisa e registra o aprendizado no repositório.
 ---
 
 # Arthur Video Editor AI — skill de projeto

@@ -109,3 +109,25 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   aspecto "plástico". Rosto/cabelo ficam na zona do fundo original, então não recebem nenhum tratamento de borda.
 - Conferência objetiva: diferença máxima de 2 níveis (0,04 em média) no interior do recorte em relação à original.
 - `--horizonte Y0 Y1` (px) define a transição original→referência; `--bokeh` desfoca o fundo de cima; `--cor` dosa o grade.
+
+## 2026-12-03 — Foto: rastros de luz procedurais para série (`scripts/foto_rastros.py`)
+- **Quando usar**: não há referência de IA, ou a série precisa de tráfego diferente em cada foto. A pessoa continua com
+  os pixels originais (diferença 0–1 nível no interior do recorte). Cenas de exemplo: `projetos/fotos-long-exposure/`.
+- **Geometria**: rastro = reta que passa pelo ponto de fuga da via. Achar o VP cruzando meio-fio distante e próximo
+  (medir em recorte com grade de coordenadas); `pistas` = y do chão dos dois meios-fios em x = 0.
+- **O que deu errado antes de dar certo**: (1) mescla "tela" em gama + núcleo embranquecido = faixas leitosas em tom
+  pastel → somar a luz em **espaço linear** e usar cores saturadas (o miolo estoura sozinho); (2) halo/bloom largos somam
+  e viram névoa → lanterna de ~3 cm, bloom ≤ 0,5%; (3) sorteio livre amontoa tudo numa faixa → pistas estratificadas;
+  (4) espessura proporcional à perspectiva vira "faixa" na pista próxima → expoente 0,6.
+- **Asfalto**: iluminado de azul pelo painel não deixa o rastro aparecer. `--asfalto 1.0` escurece/dessatura só o que é
+  azul dentro dos polígonos (`B−R`), preservando faixas, meio-fio e calçada; iguala ao asfalto escuro da 1ª foto.
+- **Borda da pessoa** sobre asfalto escurecido: mesma contração + descontaminação do `foto_fundo.py`; frestas azuis que a
+  segmentação fechou (entre mão e corpo) voltam a ser fundo por limiar `B−R > 0,45`.
+- **Grade**: o LUT por histograma da 1ª foto (`biblioteca/grades/long-exposure-noturno.json`) lava outras fotos em 0,9;
+  usar `--grade-forca 0.5`.
+- **Remoção de veículo (LaMa)**: `torch` instala do PyPI (índice CPU do PyTorch e HuggingFace estão bloqueados);
+  `simple-lama-inpainting` não compila no Python 3.13 → carregar `big-lama.pt` direto com `torch.jit.load`
+  (baixa do GitHub). Uma passada só puxa colunas escuras do prédio para a rua: fazer em **duas etapas** e redesenhar o
+  gradil por cima. Ver `projetos/fotos-long-exposure/remover_moto_cena_A.py` (exemplo, coordenadas fixas).
+- Parâmetros entregues: `--grade-forca 0.5 --asfalto 1.0 --reflexo 1.6`; cena A seed 21 (dourado/branco), cena B seed 7
+  (vermelho dominante).

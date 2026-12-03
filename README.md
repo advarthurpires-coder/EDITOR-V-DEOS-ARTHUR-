@@ -6,7 +6,7 @@ Este projeto amplia a base existente, sem apagar o kit original de Remotion, Hyp
 
 ## O que há aqui
 
-- **388 recursos catalogados**, em **14 categorias** — biblioteca de técnicas e efeitos, com estado de implementação explícito
+- **390 recursos catalogados**, em **14 categorias** — biblioteca de técnicas e efeitos, com estado de implementação explícito
   (131 implementados — 129 já testados —, 7 exemplos executáveis, 95 por integração nativa, 154 só catalogados — ver `biblioteca/CATALOGO.md`).
 - **14 presets** para Reels, documentário, publicidade, conteúdo jurídico, eventos e outros formatos.
 - Skill `.claude/skills/arthur-video-editor/SKILL.md` para o Claude consultar em tarefas de vídeo.
