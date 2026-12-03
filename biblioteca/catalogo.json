@@ -3507,7 +3507,7 @@
     "arquivo_exemplo": "scripts/foto_fundo.py",
     "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
     "descricao": "Transfere o efeito de fundo (rastros de luz/long exposure) de uma foto de referência para a foto original, mantendo a pessoa com os pixels originais: segmentação (rembg/birefnet), alinhamento SIFT, casamento de cor do fundo, preenchimento espelhado da franja e descontaminação da borda.",
-    "como_usar": "python3 scripts/foto_fundo.py original.jpg referencia.jpg saida.png --horizonte Y0 Y1",
+    "como_usar": "python3 scripts/foto_fundo.py original.jpg referencia.jpg saida.png --horizonte Y0 Y1 [--ref-sem-pessoa --sombra 0.8]  # chapa sem a pessoa p/ o gerador: python3 scripts/foto_sem_pessoa.py foto.jpg chapa.jpg",
     "testado": true
   },
   {

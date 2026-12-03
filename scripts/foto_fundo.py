@@ -129,6 +129,10 @@ def main():
                     help="0-1: troca a cor da borda da roupa pela cor do interior (remove contorno do fundo antigo)")
     ap.add_argument("--franja", choices=["espelho", "inpaint"], default="espelho",
                     help="como preencher a sobra da silhueta da referência fora do recorte original")
+    ap.add_argument("--sombra", type=float, default=0.0,
+                    help="0-1: sombra de contato sob os pés (use quando o chão vem de uma referência sem a pessoa)")
+    ap.add_argument("--ref-sem-pessoa", action="store_true",
+                    help="a referência foi gerada a partir de uma chapa SEM a pessoa (nada a apagar nela)")
     ap.add_argument("--modelo", default="birefnet-portrait")
     ap.add_argument("--mascaras", default=None, help="prefixo para salvar/reaproveitar máscaras (.orig.png/.ref.png)")
     ap.add_argument("--qualidade", type=int, default=97, help="qualidade se a saída for JPEG")
@@ -157,7 +161,7 @@ def main():
         return m
 
     mo = mascara(orig, "orig")
-    mr = mascara(ref, "ref")
+    mr = np.zeros_like(mo) if a.ref_sem_pessoa else mascara(ref, "ref")
 
     k = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * n + 1, 2 * n + 1))
     pessoa_larga = cv2.dilate(((mo > 20) | (mr > 20)).astype(np.uint8), k(8)).astype(bool)
@@ -167,7 +171,9 @@ def main():
     #    mais próxima -> a textura real (asfalto, rastros) continua para dentro, sem faixa lisa.
     #    "inpaint": Telea clássico (borra; deixa um contorno liso visível sobre asfalto).
     buraco = cv2.dilate((mr > 14).astype(np.uint8), k(1))
-    if a.franja == "inpaint":
+    if not buraco.any():
+        ref_bg = ref.copy()
+    elif a.franja == "inpaint":
         ref_bg = cv2.inpaint(ref, buraco, 6, cv2.INPAINT_TELEA)
     else:
         _, rot = cv2.distanceTransformWithLabels(buraco, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
@@ -231,6 +237,17 @@ def main():
     ext = np.where(den > 1e-3, num / np.maximum(den, 1e-3), orig)
     faixa = ((1 - miolo) * smooth(den[..., 0], 0.02, 0.25) * wy[..., 0])[..., None] * a.descontaminar
     pessoa = orig.astype(np.float32) * (1 - faixa) + ext * faixa
+    if a.sombra > 0:
+        # sombra de contato: só junto à base da silhueta (os 6% finais da altura da pessoa)
+        ys = np.where((mo > 128).any(1))[0]
+        y_pe = int(ys.max()); alt = y_pe - int(ys.min())
+        base = np.zeros((h, w), np.float32)
+        y0 = y_pe - int(alt * 0.06)
+        base[y0:y_pe + 1] = (mo[y0:y_pe + 1] > 128)
+        d = max(3, int(alt * 0.009))
+        base = cv2.warpAffine(base, np.float32([[1, 0, 0], [0, 1, d]]), (w, h))
+        sombra = np.maximum(cv2.GaussianBlur(base, (0, 0), d * 1.2) * 0.9, cv2.GaussianBlur(base, (0, 0), d * 4) * 0.5)
+        fundo = fundo * (1 - np.clip(sombra, 0, 1)[..., None] * a.sombra)
     final = pessoa * alfa + fundo * (1 - alfa)
     final = np.clip(final, 0, 255).astype(np.uint8)
 

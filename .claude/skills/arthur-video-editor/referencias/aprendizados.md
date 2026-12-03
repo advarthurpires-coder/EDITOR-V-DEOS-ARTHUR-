@@ -131,3 +131,20 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   gradil por cima. Ver `projetos/fotos-long-exposure/remover_moto_cena_A.py` (exemplo, coordenadas fixas).
 - Parâmetros entregues: `--grade-forca 0.5 --asfalto 1.0 --reflexo 1.6`; cena A seed 21 (dourado/branco), cena B seed 7
   (vermelho dominante).
+
+## 2026-12-03 — Foto: fundo generativo sem expor a pessoa (chapa → IA → recomposição)
+- **Lição de direção**: rastros procedurais (`foto_rastros.py`) NÃO passam por "longa exposição" quando a referência
+  tem **carros borrados, faróis esticados e asfalto molhado** — o Dr. Arthur rejeitou ("não ficou nada parecido").
+  Para casar com uma foto de IA já aprovada, o fundo da rua também precisa ser generativo.
+- **Fluxo aprovado** (pessoa nunca sai do ambiente): `scripts/foto_sem_pessoa.py foto.jpg chapa.jpg` (LaMa) → enviar só
+  a chapa ao gerador → `scripts/foto_fundo.py foto.jpg gerada.jpg saida.png --ref-sem-pessoa --sombra 0.8 --horizonte Y0 Y1`.
+  Pessoa, prédios e letreiros voltam da original; conferência: diferença ≤ 2–3 níveis no interior do recorte.
+- **Gerador usado**: Creative Claw `image/nano-banana-2`, edição com `image_url`, `9:16`, `resolution 2K`, 12 créditos
+  por imagem. Prompt que funcionou: manter câmera/enquadramento/prédios/gradil/calçada idênticos, pedir "long exposure
+  night traffic", listar os veículos (variar por foto: ônibus + sedãs numa, táxi + SUVs + motos na outra) e asfalto
+  escuro molhado com reflexos. O SIFT alinhou sem problema (43–85 pontos) mesmo com a saída em 1536×2752.
+- **Rede**: o resultado fica em `cdn.creativeclaw.co`, bloqueado por padrão → liberar o host no ambiente. Upload da
+  chapa: `get_upload_url` + `curl -X PUT` + `confirm_upload`.
+- **`--sombra`**: como a chapa não tem a pessoa, o chão gerado vem sem sombra de contato e o tênis "flutua"; a opção
+  escurece o chão só junto à base da silhueta. `--horizonte`: Y0 logo acima do topo dos veículos da original
+  (foto do totem: 1300/1400; foto de perfil: 1080/1200).
