@@ -93,3 +93,19 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   Figma) não servem para o escritório → criadas `AberturaYoutube`/`EncerramentoYoutube` próprias.
 - `npx remotion still` falhou uma vez com `getaddrinfo ENOTFOUND remotion.media` (consulta de rede do Remotion) e funcionou
   na repetição: se ocorrer, repetir o comando.
+
+## 2026-12-03 — Foto: efeito de fundo de uma referência sem alterar a pessoa (`scripts/foto_fundo.py`)
+- **Problema**: versões "long exposure" geradas por IA mudam o rosto e borram letreiros (FIESP virou "RIESP", placa de
+  rua ilegível). **Solução**: composição híbrida — pessoa = pixels da foto original; parte de cima = original só com a
+  cor casada (histograma Lab) à referência; rua/chão = referência alinhada (SIFT + homografia, resíduo ~2 px).
+- **Dependências fora do setup**: `pip install opencv-python-headless "rembg[cpu]"`; o modelo `birefnet-portrait`
+  (~970 MB) baixa do GitHub na 1ª execução e funcionou na rede padrão. Ele recorta só a pessoa (limpo);
+  `isnet-general-use` inclui gradil e pedaços de carro — não usar para retrato.
+- **Armadilhas de borda** (onde o fundo é trocado): (1) a borda do recorte carrega a cor do fundo antigo → contrair 2 px
+  e "descontaminar" (cor do interior da roupa na faixa do contorno); (2) inpaint Telea ou média borrada na sobra da
+  silhueta da referência deixa um **contorno liso** visível sobre asfalto → preencher **espelhando** os pixels do fundo
+  em relação à borda mais próxima (`distanceTransformWithLabels`) e suavizar só o trecho preenchido.
+- Repor grão (ruído de alta frequência medido na original) e um pouco de nitidez na região vinda da referência evita o
+  aspecto "plástico". Rosto/cabelo ficam na zona do fundo original, então não recebem nenhum tratamento de borda.
+- Conferência objetiva: diferença máxima de 2 níveis (0,04 em média) no interior do recorte em relação à original.
+- `--horizonte Y0 Y1` (px) define a transição original→referência; `--bokeh` desfoca o fundo de cima; `--cor` dosa o grade.

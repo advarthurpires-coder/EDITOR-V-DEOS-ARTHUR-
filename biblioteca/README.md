@@ -1,6 +1,6 @@
 # Biblioteca de recursos audiovisuais
 
-Esta pasta contém **387 recursos catalogados** em **14 categorias** e **14 presets de edição**. Um item catalogado é uma especificação: NÃO significa que foi programado.
+Esta pasta contém **388 recursos catalogados** em **14 categorias** e **14 presets de edição**. Um item catalogado é uma especificação: NÃO significa que foi programado.
 
 - `catalogo.json`: nomes, categorias, motores preferenciais, parâmetros e estado real de cada recurso.
 - `presets.json`: combinações sugeridas de estilos e efeitos.

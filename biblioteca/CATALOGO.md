@@ -2,7 +2,7 @@
 
 > Gerado de `biblioteca/catalogo.json` por `python3 scripts/catalogo.py --md`. Não edite à mão.
 
-**387 recursos** · ✅ 198 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
+**388 recursos** · ✅ 199 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
 
 | | Estado | Significado |
 |---|---|---|
@@ -163,7 +163,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Efeitos visuais e composição (`vfx`)
 
-✅ 17 · 🧪 0 · 🔌 0 · 📋 13
+✅ 18 · 🧪 0 · 🔌 0 · 📋 13
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -197,6 +197,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | ✅ | **Snow Effect** | Chuva ou neve. | ffmpeg, hyperframes, remotion | `python3 scripts/blocos.py renderizar snow saida.mp4 --var density=… \| python3 scripts/blocos.py sobrepor video.mp4 snow saida.mp4 --inicio 1` |
 | ✅ | **Light Rays** | Raios de luz volumétricos. | ffmpeg, hyperframes, remotion | `python3 scripts/blocos.py renderizar godrays saida.mp4 \| python3 scripts/blocos.py sobrepor video.mp4 godrays saida.mp4 --inicio 1` |
 | 📋 | **Digital Distortion** | Distorção digital da imagem (glitch, scan). | ffmpeg, remotion | `hyperframes add scan-band (texto) \| hyperframes add glitch (transição)` — Especificação para futura implementação; não presumir que o efeito já execute. |
+| ✅ | **Foto: Fundo Long Exposure por Referência** | Transfere o efeito de fundo (rastros de luz/long exposure) de uma foto de referência para a foto original, mantendo a pessoa com os pixels originais: segmentação (rembg/birefnet), alinhamento SIFT, casamento de cor do fundo, preenchimento espelhado da franja e descontaminação da borda. | python, opencv, rembg | `python3 scripts/foto_fundo.py original.jpg referencia.jpg saida.png --horizonte Y0 Y1` |
 
 ## Estilos de edição (`estilos`)
 
