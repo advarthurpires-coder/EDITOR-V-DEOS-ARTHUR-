@@ -85,3 +85,13 @@ ou o mote da camiseta "EU NASCI / DE NOVO" (Jo 3:3). Moldura arredondada + grão
 
 **Pendências com o Dr. Arthur:** trilha (licenciada ou louvor gravado no culto), frase/versículo do grafismo,
 @/assinatura do cartão final (perfil da igreja ou pessoal), autorização de imagem dos batizandos (há menores no fundo).
+
+## 5. Vinheta de encerramento (`vinheta-encerramento.mov`) — recebida
+
+- 3,3 s, **352×592** (baixa resolução, proporção ≈ 0,595, não exatamente 9:16), 30 fps, com áudio próprio (−23 LUFS, efeito sonoro).
+- Fundo preto; pomba branca em voo → texto "WELCOME TO THE NEW" → símbolo da pomba + **"LAGOINHA PATROCÍNIO"** → desfoque/saída.
+- Montagem: escalar para 1080 de largura com *padding* preto (o fundo preto disfarça a diferença de proporção); a ampliação de ~3× deixa
+  o texto um pouco macio — pedir versão em alta se existir. O áudio da vinheta entra por cima da cauda da trilha (fade da música).
+- Ela substitui o "cartão final com @" da referência. Mote coerente com o grafismo: "nova criatura" (2Co 5:17).
+
+**Autorizações:** o Dr. Arthur confirmou que todas as imagens estão autorizadas (21/12/2026).
