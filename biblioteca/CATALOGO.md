@@ -227,10 +227,10 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | 📋 | **Sports Highlights** | Cortes rápidos, câmera lenta nos lances, placares. | orquestracao | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Real Estate Luxury** | Movimentos lentos, grade limpa, ficha técnica. | orquestracao | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Testimonial Editing** | Depoimento com lower third e B-roll. | orquestracao | `Atenção ao Provimento 205/2021 (depoimentos de clientes).` — Especificação para futura implementação; não presumir que o efeito já execute. |
-| 📋 | **Religious Worship** | Cobertura de cultos/eventos religiosos: tons quentes, câmera lenta, trilha emotiva. | orquestracao | Especificação para futura implementação; não presumir que o efeito já execute. |
+| 📋 | **Religious Worship** | Cobertura de cultos/eventos religiosos: tons quentes, câmera lenta, trilha emotiva. | orquestracao | `Referência real de eventos religiosos: .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md` — Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Legal Educational** | Educativo jurídico: sóbrio, legendas claras, tarja do advogado, sem promessa de resultado (Provimento 205/2021). | orquestracao | `Receita: template ReelsJuridico + cor natural + estudio.py audio --voz-eq --compressor --lufs -14` — Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Product Launch** | Lançamento de produto: revelação, mockups, ritmo crescente. | orquestracao | Especificação para futura implementação; não presumir que o efeito já execute. |
-| 📋 | **Event Aftermovie** | Resumo de evento: montagem rítmica, câmera lenta, trilha energética. | orquestracao | Especificação para futura implementação; não presumir que o efeito já execute. |
+| 📋 | **Event Aftermovie** | Resumo de evento: montagem rítmica, câmera lenta, trilha energética. | orquestracao | `Receita por referência real (3 aftermovies 9:16): gancho-rajada 4–5 quadros/plano, beat cut, flash branco, light leak, legenda gigante da fala, arte-chave + cartão @perfil. Ver .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md` — Especificação detalhada em .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md; ainda sem template único (faltam MarcaPerfil e cartão final 9:16). |
 
 ## Interfaces, mockups e composições (`interfaces_mockups`)
 
@@ -451,7 +451,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | 📋 | **Podcast Clips** | Cortes de podcast. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Video Ads** | Anúncios. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Product Commercial** | Comercial de produto. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
-| 📋 | **Event Aftermovie Template** | Resumo de evento. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
+| 📋 | **Event Aftermovie Template** | Resumo de evento. | hyperframes, remotion | `Especificação: .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md (seção 4)` — Catalogado; a desenvolver a partir da ficha de referência. |
 | 📋 | **Wedding Highlights** | Melhores momentos de casamento. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Testimonial Template** | Depoimento. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Documentary Template** | Documentário. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |

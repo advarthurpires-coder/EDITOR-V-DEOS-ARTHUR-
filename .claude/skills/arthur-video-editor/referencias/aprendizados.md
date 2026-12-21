@@ -93,3 +93,16 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   Figma) não servem para o escritório → criadas `AberturaYoutube`/`EncerramentoYoutube` próprias.
 - `npx remotion still` falhou uma vez com `getaddrinfo ENOTFOUND remotion.media` (consulta de rede do Remotion) e funcionou
   na repetição: se ocorrer, repetir o comando.
+
+## 2026-12-21 — Referência de edição: aftermovies de Cantata de Natal (3 vídeos)
+- Recebidos 3 aftermovies verticais de terceiros (perfis de igrejas) **como referência de estilo**. Ficha completa:
+  `referencias/videos-referencia/aftermovie-cantata-natal.md`; índice das referências: `referencias/videos-referencia/README.md`.
+  Originais e quadros **não versionados** (direitos de terceiros + rostos de crianças/plateia → LGPD).
+- Assinatura medida: 720×1280 30 fps, 44–69 s, −13,5/−13,7 LUFS com pico **+0,1 dBTP** (clipa: não imitar),
+  plano mediano 0,9–3 s, gancho de 2 s com planos de 4–5 quadros (P&B em um deles), flash branco + light leak nas
+  viradas, legenda gigante palavra a palavra na fala do orador, final = arte-chave → logo → cartão "Instagram + @perfil".
+- **Lacunas encontradas** (não existem no estúdio): marca d'água de perfil reposicionável por cena, letreiro rolante
+  de créditos musicais e cartão final "siga @perfil" em 9:16. `montagem-ritmo --a-cada` aceita só inteiros → a
+  rajada de abertura (sub-batida) tem de ser montada com `cortar` + `juntar`.
+- Método de análise de referência (cenas, loudness, signalstats, folhas de contato com tempo) registrado na seção 6 da ficha.
+- `hyperframes` não estava instalado nesta sessão (setup não rodado): BPM estimado por autocorrelação de onsets em Python.

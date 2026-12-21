@@ -4023,7 +4023,7 @@
     "arquivo_exemplo": null,
     "observacao": "Especificação para futura implementação; não presumir que o efeito já execute.",
     "descricao": "Cobertura de cultos/eventos religiosos: tons quentes, câmera lenta, trilha emotiva.",
-    "como_usar": "",
+    "como_usar": "Referência real de eventos religiosos: .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md",
     "testado": false
   },
   {
@@ -4087,9 +4087,9 @@
       "trilha"
     ],
     "arquivo_exemplo": null,
-    "observacao": "Especificação para futura implementação; não presumir que o efeito já execute.",
+    "observacao": "Especificação detalhada em .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md; ainda sem template único (faltam MarcaPerfil e cartão final 9:16).",
     "descricao": "Resumo de evento: montagem rítmica, câmera lenta, trilha energética.",
-    "como_usar": "",
+    "como_usar": "Receita por referência real (3 aftermovies 9:16): gancho-rajada 4–5 quadros/plano, beat cut, flash branco, light leak, legenda gigante da fala, arte-chave + cartão @perfil. Ver .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md",
     "testado": false
   },
   {
@@ -7914,10 +7914,10 @@
       "duracaoFrames"
     ],
     "arquivo_exemplo": null,
-    "observacao": "Especificação para futura implementação; não presumir que o efeito já execute.",
+    "observacao": "Catalogado; a desenvolver a partir da ficha de referência.",
     "descricao": "Resumo de evento.",
     "testado": false,
-    "como_usar": ""
+    "como_usar": "Especificação: .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md (seção 4)"
   },
   {
     "id": "templates.wedding-highlights",

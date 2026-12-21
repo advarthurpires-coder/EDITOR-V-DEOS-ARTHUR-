@@ -146,5 +146,7 @@ cd projetos/remotion-base && npx remotion compositions src/index.ts   # Vinheta,
 - `referencias/blocos-hyperframes.md`: motor de blocos (modos, parâmetros, overlays, armadilhas de rede/CDN).
 - `referencias/plataformas.md`: especificações por rede social (resolução, áreas seguras, loudness).
 - `referencias/aprendizados.md`: diário técnico. **Leia antes, atualize depois.**
+- `referencias/videos-referencia/`: fichas de vídeos enviados pelo Dr. Arthur como referência de estilo (ritmo, cor, tipografia,
+  transições, áudio medidos + como recriar). Consulte antes de editar algo do mesmo tipo (ex.: aftermovie de evento).
 - `biblioteca/CATALOGO.md`: catálogo legível (gerado de `biblioteca/catalogo.json`); `biblioteca/presets.json`: 14 presets.
 - `docs/PROMPT-CLAUDE.md` (prompt mestre), `docs/ARQUITETURA.md` (camadas e estados), `docs/ROADMAP.md` (o que falta).

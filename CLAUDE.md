@@ -14,6 +14,7 @@ Responder sempre em português.
 - Blocos HyperFrames (~450, offline): `python3 scripts/blocos.py -h` · ferramentas de projeto: `python3 scripts/projeto.py -h`
 - Remotion: componentes em `projetos/remotion-base/src/componentes/`; composições `Vinheta`, `ArthurShowcase`, `Vitrine`, `ReelsJuridico`
 - Memória técnica: `.claude/skills/arthur-video-editor/referencias/aprendizados.md` (ler antes, atualizar depois)
+- Vídeos de referência do Dr. Arthur (fichas de estilo): `.claude/skills/arthur-video-editor/referencias/videos-referencia/`
 - Os arquivos versionados no GitHub são a memória permanente do estúdio: todo componente/técnica nova vai
   para o repositório, para o catálogo (`--marcar`/`--adicionar`, só após teste) e para o diário, com commit.
 
