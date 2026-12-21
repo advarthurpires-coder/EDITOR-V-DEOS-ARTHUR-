@@ -7903,21 +7903,22 @@
     "categoria_nome": "Modelos e formatos",
     "tipo": "template",
     "motores": [
+      "ffmpeg",
       "hyperframes",
       "remotion"
     ],
-    "status": "catalogado",
+    "status": "implementado",
     "parametros": [
       "titulo",
       "subtitulo",
       "formato",
       "duracaoFrames"
     ],
-    "arquivo_exemplo": null,
-    "observacao": "Catalogado; a desenvolver a partir da ficha de referência.",
+    "arquivo_exemplo": "projetos/remotion-base/src/composicoes/Aftermovie.tsx",
+    "observacao": "Usado no Reel Cantata de Natal 2026 (72,6 s, 40 cenas). Falta marca d'água reposicionável por cena e marquee de créditos.",
     "descricao": "Resumo de evento.",
-    "testado": false,
-    "como_usar": "Especificação: .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md (seção 4)"
+    "testado": true,
+    "como_usar": "Remotion: composição Aftermovie (props geradas por script; ex.: python3 projetos/aftermovie/cantata-natal-2026.py) · normalizar brutos: python3 projetos/aftermovie/normalizar.py"
   },
   {
     "id": "templates.wedding-highlights",

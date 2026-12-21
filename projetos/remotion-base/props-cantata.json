@@ -1,0 +1,342 @@
+{
+ "cenas": [
+  {
+   "src": "brutos/cantata/IMG_1669.mp4",
+   "de": 0.3,
+   "dur": 0.24,
+   "exposicao": 0.956,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1688.mp4",
+   "de": 0.8,
+   "dur": 0.24,
+   "exposicao": 1.094,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1670.mp4",
+   "de": 0.5,
+   "dur": 0.24,
+   "exposicao": 0.92,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1689.mp4",
+   "de": 0.8,
+   "dur": 0.24,
+   "exposicao": 0.961,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1667.mp4",
+   "de": 0.5,
+   "dur": 0.24,
+   "exposicao": 0.993,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1684.mp4",
+   "de": 5.0,
+   "dur": 0.24,
+   "exposicao": 0.926,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1682.mp4",
+   "de": 2.0,
+   "dur": 0.24,
+   "exposicao": 1.148,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1668.mp4",
+   "de": 3.0,
+   "dur": 0.24,
+   "exposicao": 0.92,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1691.mp4",
+   "de": 1.8,
+   "dur": 0.24,
+   "exposicao": 1.048,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1679.mp4",
+   "de": 1.0,
+   "dur": 0.24,
+   "exposicao": 1.371,
+   "pb": true
+  },
+  {
+   "src": "brutos/cantata/IMG_1671.mp4",
+   "de": 0.0,
+   "dur": 4.0,
+   "exposicao": 1.199,
+   "zoom": "in"
+  },
+  {
+   "src": "brutos/cantata/IMG_1672.mp4",
+   "de": 1.0,
+   "dur": 1.8,
+   "exposicao": 1.144
+  },
+  {
+   "src": "brutos/cantata/IMG_1675.mp4",
+   "de": 0.0,
+   "dur": 1.8,
+   "exposicao": 1.048
+  },
+  {
+   "src": "brutos/cantata/IMG_1665.mp4",
+   "de": 10.0,
+   "dur": 2.0,
+   "exposicao": 0.92,
+   "zoom": "in"
+  },
+  {
+   "src": "brutos/cantata/IMG_1667.mp4",
+   "de": 0.0,
+   "dur": 2.9,
+   "exposicao": 1.014
+  },
+  {
+   "src": "brutos/cantata/IMG_1668.mp4",
+   "de": 1.5,
+   "dur": 2.2,
+   "exposicao": 0.92
+  },
+  {
+   "src": "brutos/cantata/IMG_1660.mp4",
+   "de": 2.9,
+   "dur": 1.0,
+   "exposicao": 0.92
+  },
+  {
+   "src": "brutos/cantata/IMG_1669.mp4",
+   "de": 0.0,
+   "dur": 3.0,
+   "exposicao": 0.97,
+   "zoom": "in"
+  },
+  {
+   "src": "brutos/cantata/IMG_1670.mp4",
+   "de": 0.2,
+   "dur": 2.4,
+   "exposicao": 0.965
+  },
+  {
+   "src": "brutos/cantata/IMG_1670.mp4",
+   "de": 2.8,
+   "dur": 1.8,
+   "exposicao": 1.038
+  },
+  {
+   "src": "brutos/cantata/IMG_1669.mp4",
+   "de": 3.2,
+   "dur": 1.6,
+   "exposicao": 1.094
+  },
+  {
+   "src": "brutos/cantata/IMG_1674.mp4",
+   "de": 2.0,
+   "dur": 2.0,
+   "exposicao": 1.138
+  },
+  {
+   "src": "brutos/cantata/IMG_1670.mp4",
+   "de": 12.0,
+   "dur": 2.2,
+   "exposicao": 1.027
+  },
+  {
+   "src": "brutos/cantata/IMG_1668.mp4",
+   "de": 4.0,
+   "dur": 1.9,
+   "exposicao": 0.92
+  },
+  {
+   "src": "brutos/cantata/IMG_1685.mp4",
+   "de": 0.0,
+   "dur": 2.2,
+   "exposicao": 1.086,
+   "zoom": "out",
+   "espelhar": "v"
+  },
+  {
+   "src": "brutos/cantata/IMG_1685.mp4",
+   "de": 6.0,
+   "dur": 2.6,
+   "exposicao": 0.92
+  },
+  {
+   "src": "brutos/cantata/IMG_1684.mp4",
+   "de": 0.0,
+   "dur": 3.0,
+   "exposicao": 1.264
+  },
+  {
+   "src": "brutos/cantata/IMG_1679.mp4",
+   "de": 0.5,
+   "dur": 2.2,
+   "exposicao": 1.324
+  },
+  {
+   "src": "brutos/cantata/IMG_1680.mp4",
+   "de": 0.0,
+   "dur": 2.0,
+   "exposicao": 1.293
+  },
+  {
+   "src": "brutos/cantata/IMG_1688.mp4",
+   "de": 1.5,
+   "dur": 2.2,
+   "exposicao": 1.024
+  },
+  {
+   "src": "brutos/cantata/IMG_1682.mp4",
+   "de": 1.0,
+   "dur": 2.4,
+   "exposicao": 1.136
+  },
+  {
+   "src": "brutos/cantata/IMG_1687.mp4",
+   "de": 2.5,
+   "dur": 2.0,
+   "exposicao": 0.991
+  },
+  {
+   "src": "brutos/cantata/IMG_1681.mp4",
+   "de": 1.0,
+   "dur": 1.8,
+   "exposicao": 1.45
+  },
+  {
+   "src": "brutos/cantata/IMG_1686.mp4",
+   "de": 0.5,
+   "dur": 2.0,
+   "exposicao": 0.99
+  },
+  {
+   "src": "brutos/cantata/IMG_1678.mp4",
+   "de": 0.0,
+   "dur": 1.6,
+   "exposicao": 1.183
+  },
+  {
+   "src": "brutos/cantata/IMG_1689.mp4",
+   "de": 0.0,
+   "dur": 3.0,
+   "exposicao": 0.957
+  },
+  {
+   "src": "brutos/cantata/IMG_1692.mp4",
+   "de": 2.0,
+   "dur": 2.6,
+   "exposicao": 0.93
+  },
+  {
+   "src": "brutos/cantata/IMG_1676.mp4",
+   "de": 2.0,
+   "dur": 2.4,
+   "exposicao": 1.137
+  },
+  {
+   "src": "brutos/cantata/IMG_1691.mp4",
+   "de": 1.2,
+   "dur": 2.0,
+   "exposicao": 1.031,
+   "zoom": "in"
+  },
+  {
+   "src": "brutos/cantata/IMG_1671.mp4",
+   "de": 5.0,
+   "dur": 2.0,
+   "exposicao": 1.072,
+   "zoom": "out"
+  }
+ ],
+ "faixas": [
+  {
+   "src": "brutos/cantata/IMG_1665.wav",
+   "de": 0.0,
+   "em": 0.0,
+   "dur": 38.0,
+   "fadeIn": 0.15,
+   "fadeOut": 0.4
+  },
+  {
+   "src": "brutos/cantata/IMG_1664.wav",
+   "de": 3.0,
+   "em": 37.599999999999994,
+   "dur": 22.6,
+   "fadeIn": 0.4,
+   "fadeOut": 0.4
+  },
+  {
+   "src": "brutos/cantata/IMG_1666.wav",
+   "de": 0.0,
+   "em": 59.8,
+   "dur": 12.1,
+   "fadeIn": 0.4,
+   "fadeOut": 1.6
+  }
+ ],
+ "flashes": [
+  2.4,
+  37.8,
+  60.0,
+  69.0
+ ],
+ "leaks": [
+  2.4,
+  18.1,
+  28.9,
+  45.0,
+  62.6
+ ],
+ "neve": [
+  [
+   2.4,
+   6.7
+  ]
+ ],
+ "titulo": {
+  "linha1": "Cantata",
+  "linha2": "de Natal",
+  "data": "20 · 12 · 2026",
+  "em": 2.55,
+  "dur": 3.9
+ },
+ "frases": [
+  {
+   "palavras": [
+    "Não há nada",
+    "melhor",
+    "que meu",
+    "Deus"
+   ],
+   "em": 57.3,
+   "porPalavra": 0.55,
+   "segura": 0.5
+  }
+ ],
+ "final": {
+  "linha1": "Feliz",
+  "linha2": "Natal",
+  "rodape": "Cantata de Natal · 2026",
+  "dur": 3.6,
+  "fundo": {
+   "src": "brutos/cantata/IMG_1671.mp4",
+   "de": 0.5,
+   "dur": 3.6
+  }
+ },
+ "grade": {
+  "contraste": 1.08,
+  "saturacao": 1.14,
+  "brilho": 1.0
+ }
+}

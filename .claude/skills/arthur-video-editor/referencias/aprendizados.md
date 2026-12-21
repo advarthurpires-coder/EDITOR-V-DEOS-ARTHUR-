@@ -106,3 +106,21 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   rajada de abertura (sub-batida) tem de ser montada com `cortar` + `juntar`.
 - Método de análise de referência (cenas, loudness, signalstats, folhas de contato com tempo) registrado na seção 6 da ficha.
 - `hyperframes` não estava instalado nesta sessão (setup não rodado): BPM estimado por autocorrelação de onsets em Python.
+
+## 2026-12-21 — Reel "Cantata de Natal 2026" (aftermovie, 31 clipes de celular)
+- **Composição nova `Aftermovie`** (`projetos/remotion-base/src/composicoes/Aftermovie.tsx`): cenas em corte seco com
+  P&B, push-in/out, espelhar e exposição por cena; flashes, light leaks, neve, título (Playfair + Great Vibes),
+  frase cinética palavra a palavra, cartão final e trilha com crossfades. A montagem é gerada por script
+  (`projetos/aftermovie/cantata-natal-2026.py` → `props-cantata.json`), que mede a luma de cada trecho e equilibra a exposição.
+- **Normalização** (`projetos/aftermovie/normalizar.py`): iPhone 4K **HDR HLG 10 bits** (HEVC) → SDR com
+  `zscale…tonemap=hable` (sem isso fica lavado). É o passo mais lento: ~6 min para 31 clipes com 3 processos (4 vCPUs).
+  A faixa de áudio útil do .MOV é a 2ª (AAC); a 1ª é `apac` (espacial) e não decodifica → escolher a 1ª faixa com codec conhecido.
+- **Armadilhas dos brutos**: o IMG_1660 gira no meio da gravação (os 2,4 s iniciais ficam de cabeça para baixo), então conferir a folha
+  de contato antes de escolher o trecho. Reflexo do palco na piscina batismal: `espelhar: "v"` virou plano artístico.
+  Envios repetidos do mesmo clipe podem vir com bytes diferentes (recompressão do app), então comparar duração e quadros, não só o hash.
+- **Horizontal 1280×720 → 9:16** por recorte central fica mole (upscale 2,7×); usado só em 1 plano. Preferir verticais.
+- **Trilha**: áudio ao vivo da própria cantata (3 trechos longos de −20 a −22 LUFS, mesma tonalidade/andamento), emendados com
+  crossfade de 0,4 s **escondido pelos flashes brancos**. `hyperframes beats` não detecta batidas em áudio de salão
+  (reverberação), então os cortes foram por frase musical (~2 s). Final: −14,1 LUFS, pico −2,7 dBTP.
+- **Render**: 72,6 s 1080×1920 com 40 cenas ≈ 6 min (concurrency 4). `remotion still` em 6–10 quadros antes do render poupa retrabalho.
+- Sem transcrição (huggingface bloqueado), as palavras da frase cinética foram tiradas da letra **projetada no telão** do próprio clipe.

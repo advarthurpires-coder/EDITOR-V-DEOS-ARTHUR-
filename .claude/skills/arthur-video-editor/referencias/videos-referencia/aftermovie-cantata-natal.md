@@ -99,7 +99,7 @@ o que indica **o mesmo editor ou o mesmo template**. Por isso a ficha descreve u
 | Marca d'água @perfil com ícone, reposicionável | — | ❌ não existe | **a desenvolver** (componente Remotion `MarcaPerfil` com posição por cena) |
 | Letreiro de créditos musicais (marquee) | — | ❌ não existe | **a desenvolver** (junto com `MarcaPerfil`) |
 | Cartão final "siga @perfil" | `templates.youtube-outro` (adaptar) / `interfaces_mockups.comment-cta` | ✅ (adaptação 9:16) | `EncerramentoYoutube` como base |
-| Template completo de aftermovie | `templates.event-aftermovie-template` | 📋 catalogado | a desenvolver a partir desta ficha |
+| Template completo de aftermovie | `templates.event-aftermovie-template` | ✅ implementado | Remotion `Aftermovie` + `projetos/aftermovie/normalizar.py`; exemplo real: `projetos/aftermovie/cantata-natal-2026.py` |
 | Áudio final | `audio` / `exportar` | ✅ | `estudio.py audio --lufs -14` · `exportar --plataforma reels` (1080×1920; a referência é só 720p) |
 
 ## 5. Adaptação para o escritório (Arthur Pires Advocacia)

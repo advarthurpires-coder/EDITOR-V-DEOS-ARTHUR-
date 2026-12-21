@@ -12,7 +12,7 @@ Responder sempre em português.
 - Pesquisa: `python3 scripts/catalogo.py --resumo` · `--buscar "termo" [--status implementado]` · `--preset <id>`
 - Kit FFmpeg: `python3 scripts/estudio.py -h` (atalhos simples: `bash scripts/efeitos-ffmpeg.sh`)
 - Blocos HyperFrames (~450, offline): `python3 scripts/blocos.py -h` · ferramentas de projeto: `python3 scripts/projeto.py -h`
-- Remotion: componentes em `projetos/remotion-base/src/componentes/`; composições `Vinheta`, `ArthurShowcase`, `Vitrine`, `ReelsJuridico`
+- Remotion: componentes em `projetos/remotion-base/src/componentes/`; composições `Vinheta`, `ArthurShowcase`, `Vitrine`, `ReelsJuridico`, `Aftermovie`
 - Memória técnica: `.claude/skills/arthur-video-editor/referencias/aprendizados.md` (ler antes, atualizar depois)
 - Vídeos de referência do Dr. Arthur (fichas de estilo): `.claude/skills/arthur-video-editor/referencias/videos-referencia/`
 - Os arquivos versionados no GitHub são a memória permanente do estúdio: todo componente/técnica nova vai

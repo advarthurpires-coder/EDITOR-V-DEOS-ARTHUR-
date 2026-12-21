@@ -2,7 +2,7 @@
 
 > Gerado de `biblioteca/catalogo.json` por `python3 scripts/catalogo.py --md`. Não edite à mão.
 
-**387 recursos** · ✅ 198 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
+**387 recursos** · ✅ 199 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 153 catalogados · 14 presets
 
 | | Estado | Significado |
 |---|---|---|
@@ -438,7 +438,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Modelos e formatos (`templates`)
 
-✅ 8 · 🧪 0 · 🔌 0 · 📋 18
+✅ 9 · 🧪 0 · 🔌 0 · 📋 17
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -451,7 +451,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | 📋 | **Podcast Clips** | Cortes de podcast. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Video Ads** | Anúncios. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Product Commercial** | Comercial de produto. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
-| 📋 | **Event Aftermovie Template** | Resumo de evento. | hyperframes, remotion | `Especificação: .claude/skills/arthur-video-editor/referencias/videos-referencia/aftermovie-cantata-natal.md (seção 4)` — Catalogado; a desenvolver a partir da ficha de referência. |
+| ✅ | **Event Aftermovie Template** | Resumo de evento. | ffmpeg, hyperframes, remotion | `Remotion: composição Aftermovie (props geradas por script; ex.: python3 projetos/aftermovie/cantata-natal-2026.py) · normalizar brutos: python3 projetos/aftermovie/normalizar.py` |
 | 📋 | **Wedding Highlights** | Melhores momentos de casamento. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Testimonial Template** | Depoimento. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Documentary Template** | Documentário. | hyperframes, remotion | Especificação para futura implementação; não presumir que o efeito já execute. |

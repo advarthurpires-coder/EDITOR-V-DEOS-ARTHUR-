@@ -17,6 +17,7 @@ Mídia própria vai em `public/` e é referenciada com `staticFile("pasta/arquiv
 | `EncerramentoYoutube` | 1920×1080, 10 s | Encerramento com chamada e cartões para elementos finais (props `titulo`, `chamada`, `cartoes[]`) |
 | `TransicaoShader` | conforme props | Transição GLSL entre dois clipes (use via `estudio.py transicao-shader`) |
 | `ReelsJuridico` | 1080×1920, `duracaoSegundos` | Template de Reels: gancho, vídeo de fundo, legendas, tarja, CTA, progresso |
+| `Aftermovie` | 1080×1920, soma das cenas + final | Resumo de evento: cenas em corte seco (P&B, push-in/out, exposição por cena), flashes, light leaks, neve, título, frase cinética, cartão final, trilha com crossfades |
 
 ### Props do `ReelsJuridico`
 ```json
@@ -32,6 +33,21 @@ Mídia própria vai em `public/` e é referenciada com `staticFile("pasta/arquiv
 ```
 `legendas: []` usa `public/legendas-exemplo.json` (demonstração). Em produção, use o `.legendas.json`
 gerado por `python3 scripts/estudio.py transcrever`.
+
+### Props do `Aftermovie` (gere com um script, ex.: `projetos/aftermovie/cantata-natal-2026.py`)
+```json
+{
+  "cenas": [{"src":"brutos/evento/IMG_1.mp4","de":0.3,"dur":0.24,"pb":true,"zoom":"in","exposicao":1.1}],
+  "faixas": [{"src":"brutos/evento/IMG_2.wav","de":0,"em":0,"dur":38,"fadeIn":0.15,"fadeOut":0.4}],
+  "flashes": [2.4], "leaks": [2.4], "neve": [[2.4, 6.7]],
+  "titulo": {"linha1":"Cantata","linha2":"de Natal","data":"20 · 12 · 2026","em":2.55,"dur":3.9},
+  "frases": [{"palavras":["Não há nada","melhor"],"em":57.3,"porPalavra":0.55,"segura":0.5}],
+  "final": {"linha1":"Feliz","linha2":"Natal","rodape":"...","dur":3.6,"fundo":{"src":"...","de":0.5,"dur":3.6}},
+  "perfil": "@perfil (opcional)", "grade": {"contraste":1.08,"saturacao":1.14,"brilho":1.0}
+}
+```
+Clipes de entrada: normalize antes com `python3 projetos/aftermovie/normalizar.py bruto.MOV public/brutos/evento/x.mp4`
+(HDR→SDR, rotação, 1080×1920 30 fps, WAV da faixa AAC). `linha2` usa a fonte manuscrita Great Vibes (OFL).
 
 ## Componentes (`src/componentes/`, exportados por `index.ts`)
 

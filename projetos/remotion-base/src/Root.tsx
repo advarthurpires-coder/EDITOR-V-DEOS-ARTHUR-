@@ -7,10 +7,19 @@ import { Vitrine } from "./composicoes/Vitrine";
 import { ReelsJuridico, PropsReelsJuridico } from "./composicoes/ReelsJuridico";
 import { TransicaoShader, PropsTransicaoShader } from "./componentes/TransicaoShader";
 import { AberturaYoutube, EncerramentoYoutube } from "./composicoes/YoutubeAberturaEncerramento";
+import { Aftermovie, PropsAftermovie, duracaoAftermovie } from "./composicoes/Aftermovie";
 
 const padraoTransicao: PropsTransicaoShader = {
   videoA: "exemplo-a.mp4", videoB: "exemplo-b.mp4", shader: "whip-pan",
   duracaoA: 3, duracaoB: 3, transicao: 0.8, largura: 1920, altura: 1080, fps: 30,
+};
+
+const padraoAftermovie: PropsAftermovie = {
+  cenas: [{ src: "exemplo-a.mp4", de: 0, dur: 2, pb: true }, { src: "exemplo-b.mp4", de: 0, dur: 3, zoom: "in" }],
+  faixas: [],
+  flashes: [2],
+  titulo: { linha1: "Evento", linha2: "Aftermovie", data: "2026", em: 0.3, dur: 4 },
+  final: { linha1: "Obrigado", linha2: "por estar conosco", dur: 3 },
 };
 
 const padraoReels: PropsReelsJuridico = {
@@ -51,6 +60,10 @@ export const RemotionRoot: React.FC = () => (
         return { durationInFrames: Math.round(props.duracaoSegundos * 30), props: { ...props, legendas } };
       }}
     />
+
+    {/* Aftermovie de evento (9:16) — props: cenas, faixas, flashes, leaks, neve, titulo, frases, final, perfil, grade */}
+    <Composition id="Aftermovie" component={Aftermovie} fps={30} width={1080} height={1920} defaultProps={padraoAftermovie}
+      calculateMetadata={({ props }) => ({ durationInFrames: duracaoAftermovie(props) })} />
 
     {/* Abertura e encerramento de canal (16:9), sem marcas de terceiros */}
     <Composition id="AberturaYoutube" component={AberturaYoutube} durationInFrames={120} fps={30} width={1920} height={1080}
