@@ -2,7 +2,7 @@
 
 > Gerado de `biblioteca/catalogo.json` por `python3 scripts/catalogo.py --md`. Não edite à mão.
 
-**387 recursos** · ✅ 198 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
+**389 recursos** · ✅ 200 implementados · 🧪 7 exemplos executáveis · 🔌 28 por integração nativa · 📋 154 catalogados · 14 presets
 
 | | Estado | Significado |
 |---|---|---|
@@ -271,7 +271,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 
 ## Cortes e técnicas de montagem (`montagem`)
 
-✅ 13 · 🧪 0 · 🔌 1 · 📋 12
+✅ 14 · 🧪 0 · 🔌 1 · 📋 12
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -301,10 +301,11 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | 📋 | **Punch In Cut** | Corte com zoom de ênfase (punch-in) na mesma tomada. | ffmpeg | `Base: python3 scripts/estudio.py vfx --efeito zoom-in em trechos + juntar (não automatizado)` — Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Paper Cut** | Corte com textura/rasgo de papel. | ffmpeg | `hyperframes add torn-paper-rip` — Especificação para futura implementação; não presumir que o efeito já execute. |
 | ✅ | **Trim / Cortar trecho** | Recorte preciso de início e fim (extra). | ffmpeg | `python3 scripts/estudio.py cortar in.mp4 out.mp4 --inicio 12.5 --fim 40` |
+| ✅ | **Music Edit on Bar Grid** | Encurta uma música longa (ao vivo, BPM constante) saltando trechos múltiplos de 8 compassos, com fusões de 1 batida, e encaixa cada plano no grid de compassos (breakdown = câmera lenta, volta = clímax) | ffmpeg | `projetos/reel-batismo-lagoinha/montar.py musica` |
 
 ## Color grading (`color_grading`)
 
-✅ 19 · 🧪 0 · 🔌 0 · 📋 7
+✅ 20 · 🧪 0 · 🔌 0 · 📋 7
 
 | | Recurso | Descrição | Motores | Como usar / observação |
 |---|---|---|---|---|
@@ -334,6 +335,7 @@ Busca: `python3 scripts/catalogo.py --buscar "<termo>" [--status implementado]`
 | 📋 | **Retro Color** | Paleta retrô desbotada. | ffmpeg | `Aproximação: python3 scripts/estudio.py cor --preset vintage-kodak` — Especificação para futura implementação; não presumir que o efeito já execute. |
 | 📋 | **Cinematic Contrast** | Contraste cinematográfico com pretos profundos. | ffmpeg | `Aproximação: python3 scripts/estudio.py cor --preset cinematic \| alto-contraste` — Especificação para futura implementação; não presumir que o efeito já execute. |
 | ✅ | **Correção automática** | Normaliza pretos/brancos automaticamente (extra). | ffmpeg | `python3 scripts/estudio.py cor --preset correcao-auto` |
+| ✅ | **HDR to SDR Tonemap (iPhone HLG)** | Converte gravações HDR HLG/Dolby Vision do iPhone (.mov HEVC 10 bits, bt2020/arib-std-b67) para SDR bt709 antes da cor, para casar com clipes SDR | ffmpeg | `projetos/reel-batismo-lagoinha/montar.py (render_plano: zscale+tonemap mobius)` |
 
 ## Efeitos sonoros (`efeitos_sonoros`)
 

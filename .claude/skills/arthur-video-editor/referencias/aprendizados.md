@@ -93,3 +93,21 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   Figma) não servem para o escritório → criadas `AberturaYoutube`/`EncerramentoYoutube` próprias.
 - `npx remotion still` falhou uma vez com `getaddrinfo ENOTFOUND remotion.media` (consulta de rede do Remotion) e funcionou
   na repetição: se ocorrer, repetir o comando.
+
+## 2026-12-21 — Reel do batismo (Lagoinha Patrocínio) por referência — `projetos/reel-batismo-lagoinha/`
+
+- **iPhone 4K `.mov` = HDR HLG 10 bits** (bt2020 / arib-std-b67). Sem *tone mapping* fica lavado ao lado dos `.mp4` SDR.
+  Solução testada: `zscale=t=linear:npl=203:tin=arib-std-b67...,tonemap=mobius:param=0.4,zscale=t=bt709:m=bt709:r=tv` (em `montar.py`).
+- **iPhone `.mov` tem 2 faixas de áudio**: a 1ª é `apac` (áudio espacial, codec "unknown" no FFmpeg 6) — use `-map 0:a:1` (AAC).
+- **Edição de música ao vivo**: `estudio.py batidas` deu 140,1 BPM constante (gravação no click) → grid global
+  (`anacruse + k·compasso`). Achar seções pela energia por compasso testando as 8 fases; saltar trechos múltiplos
+  de 8 compassos e fundir com ~1 batida (`afade qsin` + `adelay` + `amix normalize=0`) — emendas sem degrau de volume.
+- **Dramaturgia que funcionou**: *breakdown* da música = fala original do pastor (música a −8 dB) + mergulho em câmera
+  lenta 0,5× (minterpolate mci); a **emersão cai no tempo forte da volta** da música; gritos da igreja mixados na volta.
+- **Câmera lenta**: ≤0,55× → `minterpolate` na resolução nativa do recorte (antes do upscale, ~4× mais rápido);
+  0,6–0,95× → `framerate=fps=24` (mistura de quadros, look de cinema). Saída a 24 fps como a referência.
+- **loudnorm em modo dinâmico errou o alvo** (−12,1 LUFS, pico −1,2) na mixagem editada → medir com `ebur128` e aplicar
+  ganho linear com vídeo copiado (`corrigir_loudness` em `montar.py`) → −14,1 LUFS / −3,1 dBTP.
+- Whisper sem modelo (huggingface.co bloqueado): a fala foi localizada pelo espectrograma (harmônicos de voz) — conferir
+  ouvindo antes de publicar. Fontes Google (`fonts.googleapis.com`, CSS com User-Agent antigo → TTF) funcionam na rede.
+- Grão de filme (`noise=c0s=8`) dobra o bitrate: CRF 18 em 1080×1920 → ~150 MB para 2:43.

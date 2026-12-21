@@ -5349,6 +5349,26 @@
     "testado": true
   },
   {
+    "id": "montagem.music-edit-on-bar-grid",
+    "nome": "Music Edit on Bar Grid",
+    "categoria": "montagem",
+    "categoria_nome": "Cortes e técnicas de montagem",
+    "tipo": "montagem",
+    "motores": [
+      "ffmpeg"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "projetos/reel-batismo-lagoinha/montar.py",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "Encurta uma música longa (ao vivo, BPM constante) saltando trechos múltiplos de 8 compassos, com fusões de 1 batida, e encaixa cada plano no grid de compassos (breakdown = câmera lenta, volta = clímax)",
+    "como_usar": "projetos/reel-batismo-lagoinha/montar.py musica",
+    "testado": true
+  },
+  {
     "id": "color_grading.hollywood-cinematic-lut",
     "nome": "Hollywood Cinematic LUT",
     "categoria": "color_grading",
@@ -5923,6 +5943,26 @@
     "observacao": "Implementado e testado no repositório; ver como_usar.",
     "descricao": "Normaliza pretos/brancos automaticamente (extra).",
     "como_usar": "python3 scripts/estudio.py cor --preset correcao-auto",
+    "testado": true
+  },
+  {
+    "id": "color_grading.hdr-to-sdr-tonemap-iphone-hlg",
+    "nome": "HDR to SDR Tonemap (iPhone HLG)",
+    "categoria": "color_grading",
+    "categoria_nome": "Color grading",
+    "tipo": "cor",
+    "motores": [
+      "ffmpeg"
+    ],
+    "status": "implementado",
+    "parametros": [
+      "entrada",
+      "saida"
+    ],
+    "arquivo_exemplo": "projetos/reel-batismo-lagoinha/montar.py",
+    "observacao": "Código reutilizável no repositório, parametrizado e testado (ver `como_usar`).",
+    "descricao": "Converte gravações HDR HLG/Dolby Vision do iPhone (.mov HEVC 10 bits, bt2020/arib-std-b67) para SDR bt709 antes da cor, para casar com clipes SDR",
+    "como_usar": "projetos/reel-batismo-lagoinha/montar.py (render_plano: zscale+tonemap mobius)",
     "testado": true
   },
   {
