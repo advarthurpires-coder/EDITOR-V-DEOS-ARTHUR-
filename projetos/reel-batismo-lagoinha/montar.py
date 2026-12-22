@@ -5,7 +5,7 @@ Etapas:  planos  -> renderiza cada plano (corte, velocidade, HDR->SDR, reenquadr
          musica  -> edita a trilha nos compassos (Graves Into Gardens, 140 BPM) + áudio original
          final   -> concatena, aplica cor de filme + grão + vinheta + moldura + texto, vinheta de
                     encerramento e loudness -14 LUFS
-Uso:  python3 montar.py [planos|musica|final|tudo] [--jobs 4]
+Uso:  python3 montar.py [planos|musica|final|tudo|tempo] [--versao completa|rapida|curta] [--jobs 4]
 """
 import argparse, json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -93,6 +93,107 @@ PLANOS = [
 ]
 VINHETA = BRUTOS / "vinheta-encerramento.mov"
 
+# ================================================================ VERSÕES
+# RÁPIDA (~2:00): mesma narrativa, cortes de meio compasso, câmera lenta mais leve, trechos musicais menores
+TRECHOS_RAPIDA = [(0.0, tf(8)), (tf(32), tf(40)), (tf(64), tf(80)), (tf(128), None)]
+PLANOS_RAPIDA = [
+    # ABERTURA (anacruse + 8 compassos)
+    ("IMG_1729.mp4", 0.0, "A+0.5", 0.75, None),
+    ("IMG_1733.mp4", 0.5, 0.5, 0.75, None),
+    ("IMG_1717.mov", 0.0, 1, 0.90, None),
+    ("IMG_6219.mp4", 12.5, 0.5, 0.80, Z6219),
+    ("IMG_1742.mov", 1.5, 0.5, 0.80, None),
+    ("IMG_1736.mp4", 1.8, 1, 0.80, None),
+    ("IMG_1727.mp4", 0.8, 0.5, 1.0, None),
+    ("IMG_1708.mp4", 1.6, 0.5, 1.0, None),
+    ("IMG_1694.mov", 0.8, 1, 1.0, None),
+    ("IMG_1715.mov", 1.3, 0.5, 1.0, None),
+    ("IMG_1698.mp4", 8.6, 1, 1.0, None),
+    ("IMG_1728.mov", 0.3, 0.5, 1.0, None),
+    # REFRÃO — mergulhos (8 compassos)
+    ("IMG_1698.mp4", 18.6, 1, 1.0, None),
+    ("IMG_1718.mp4", 1.5, 1, 1.0, None),
+    ("IMG_1716.mov", 0.0, 0.5, 1.0, None),
+    ("IMG_1742.mov", 3.9, 0.5, 0.70, None),
+    ("IMG_6219.mp4", 18.2, 1, 1.0, Z6219),
+    ("IMG_6219.mp4", 21.8, 1, 1.0, Z6219),
+    ("IMG_1707.mp4", 13.0, 1, 1.0, None),
+    ("IMG_1730.mp4", 4.0, 0.5, 1.0, None),
+    ("IMG_1706.mp4", 9.0, 0.5, 1.0, None),
+    ("IMG_1736.mp4", 40.8, 1, 1.0, None),
+    # PREPARAÇÃO (4 compassos)
+    ("IMG_6225.mp4", 4.0, 0.5, 1.0, Z6225),
+    ("IMG_1735.mp4", 0.3, 1, 1.0, None),
+    ("IMG_1710.mp4", 3.0, 0.5, 1.0, None),
+    ("IMG_1713.mov", 0.4, 0.5, 1.0, None),
+    ("IMG_1743.mov", 0.3, 0.5, 1.0, None),
+    ("IMG_6225.mp4", 44.0, 1, 1.0, Z6225),
+    # BREAKDOWN + EMERSÃO (idêntico à completa: é o coração do vídeo)
+    ("IMG_6225.mp4", 55.74, 2, 1.0, Z6225),
+    ("IMG_6225.mp4", 62.6, 3, 0.50, Z6225),
+    ("IMG_6213.mov", 1.6, 1, 0.50, None),
+    # ALEGRIA (6 compassos, cortes rápidos)
+    ("IMG_1736.mp4", 44.3, 1, 1.0, None),
+    ("IMG_1698.mp4", 23.6, 1, 1.0, None),
+    ("IMG_1711.mp4", 13.0, 0.5, 1.0, None),
+    ("IMG_1696.mp4", 1.0, 0.5, 1.0, None),
+    ("IMG_1710.mp4", 0.3, 0.5, 1.0, None),
+    ("IMG_1697.mp4", 1.0, 0.5, 1.0, None),
+    ("IMG_6225.mp4", 72.0, 0.5, 1.0, Z6225),
+    ("IMG_1718.mp4", 14.5, 0.5, 1.0, None),
+    ("IMG_1736.mp4", 63.0, 1, 1.0, None),
+    # RESPIRO (1 compasso) -> vinheta
+    ("IMG_1742.mov", 0.0, 1, 0.45, None),
+]
+
+# CURTA (≤ 90 s): gancho de emoção + mergulhos + breakdown/emersão + alegria; a vinheta entra no acorde final
+TRECHOS_CURTA = [(0.0, tf(4)), (tf(60), tf(80)), (tf(128), None)]
+PLANOS_CURTA = [
+    # GANCHO — emoção em câmera lenta (anacruse + 4 compassos)
+    ("IMG_1729.mp4", 0.0, "A+1", 0.70, None),
+    ("IMG_1733.mp4", 0.5, 1, 0.70, None),
+    ("IMG_6219.mp4", 12.5, 1, 0.70, Z6219),
+    ("IMG_1736.mp4", 1.8, 1, 0.70, None),
+    # MERGULHOS (8 compassos)
+    ("IMG_1727.mp4", 0.8, 0.5, 1.0, None),
+    ("IMG_1708.mp4", 1.6, 0.5, 1.0, None),
+    ("IMG_1698.mp4", 18.6, 1, 1.0, None),
+    ("IMG_1718.mp4", 1.5, 1, 1.0, None),
+    ("IMG_1716.mov", 0.0, 0.5, 1.0, None),
+    ("IMG_1742.mov", 1.5, 0.5, 0.70, None),
+    ("IMG_6219.mp4", 18.2, 1, 1.0, Z6219),
+    ("IMG_6219.mp4", 21.8, 1, 1.0, Z6219),
+    ("IMG_1736.mp4", 40.8, 1, 1.0, None),
+    ("IMG_6225.mp4", 44.0, 1, 1.0, Z6225),
+    # BREAKDOWN + EMERSÃO
+    ("IMG_6225.mp4", 55.74, 2, 1.0, Z6225),
+    ("IMG_6225.mp4", 62.6, 3, 0.50, Z6225),
+    ("IMG_6213.mov", 1.6, 1, 0.50, None),
+    # ALEGRIA (6 compassos)
+    ("IMG_1736.mp4", 44.3, 1, 1.0, None),
+    ("IMG_1698.mp4", 23.6, 1, 1.0, None),
+    ("IMG_1711.mp4", 13.0, 0.5, 1.0, None),
+    ("IMG_1696.mp4", 1.0, 0.5, 1.0, None),
+    ("IMG_6225.mp4", 72.0, 1, 1.0, Z6225),
+    ("IMG_1718.mp4", 14.5, 1, 1.0, None),
+    ("IMG_1736.mp4", 63.0, 1, 1.0, None),
+]
+
+VERSOES = {
+    "completa": dict(trechos=TRECHOS, planos=PLANOS, nome="reel-batismo-lagoinha"),
+    "rapida": dict(trechos=TRECHOS_RAPIDA, planos=PLANOS_RAPIDA, nome="reel-batismo-lagoinha-RAPIDA"),
+    "curta": dict(trechos=TRECHOS_CURTA, planos=PLANOS_CURTA, nome="reel-batismo-lagoinha-90s"),
+}
+NOME_SAIDA = "reel-batismo-lagoinha"
+
+
+def usar_versao(v):
+    global TRECHOS, PLANOS, TRAB, NOME_SAIDA
+    cfg = VERSOES[v]
+    TRECHOS, PLANOS, NOME_SAIDA = cfg["trechos"], cfg["planos"], cfg["nome"]
+    if v != "completa":
+        TRAB = RAIZ / f"midia/trabalho/batismo-lagoinha-{v}"
+
 # som original: (arquivo, entrada, saída_no_vídeo, duração, LUFS alvo, fade_in, fade_out)
 SOM_ORIGINAL = [
     ("IMG_6225.mp4", 55.74, None, 2 * COMPASSO + 0.35, -19, 0.4, 0.8),   # alinhado ao plano do breakdown
@@ -117,7 +218,7 @@ def linha_do_tempo():
     """Calcula início/fim (s) de cada plano no vídeo final, no grid de compassos."""
     t, out = 0.0, []
     for p in PLANOS:
-        dur = ANACRUSE + COMPASSO if p[2] == "A+1" else p[2] * COMPASSO
+        dur = ANACRUSE + float(p[2][2:]) * COMPASSO if isinstance(p[2], str) else p[2] * COMPASSO
         out.append((t, t + dur))
         t += dur
     return out
@@ -236,7 +337,7 @@ def etapa_final():
           f"[4:a]aresample=48000,adelay={int(t_fim * 1000)}:all=1,volume=1.6[va];"
           f"[1:a]atrim=0:{total + 0.2:.3f},afade=t=out:st={total - 2.0:.3f}:d=2.0[ma];"
           f"[ma][va]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
-    destino = SAIDA / "reel-batismo-lagoinha.mp4"
+    destino = SAIDA / f"{NOME_SAIDA}.mp4"
     sh(["ffmpeg", "-v", "error", "-y", "-i", str(TRAB / "montagem.mp4"), "-i", str(TRAB / "trilha.wav"),
         "-loop", "1", "-i", str(TRAB / "moldura.png"), "-loop", "1", "-i", str(TRAB / "texto.png"),
         "-i", str(VINHETA), "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]",
@@ -266,7 +367,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("etapa", nargs="?", default="tudo", choices=["planos", "musica", "final", "tudo", "tempo"])
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--versao", default="completa", choices=list(VERSOES))
     a = ap.parse_args()
+    usar_versao(a.versao)
     if a.etapa == "tempo":
         for p, (t0, t1) in zip(PLANOS, linha_do_tempo()):
             print(f"{t0:7.2f}–{t1:7.2f}  {p[0]} @{p[1]} x{p[3]}")

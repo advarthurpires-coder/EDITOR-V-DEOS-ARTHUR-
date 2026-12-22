@@ -111,3 +111,7 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
 - Whisper sem modelo (huggingface.co bloqueado): a fala foi localizada pelo espectrograma (harmônicos de voz) — conferir
   ouvindo antes de publicar. Fontes Google (`fonts.googleapis.com`, CSS com User-Agent antigo → TTF) funcionam na rede.
 - Grão de filme (`noise=c0s=8`) dobra o bitrate: CRF 18 em 1080×1920 → ~150 MB para 2:43.
+- **Versões derivadas (22/12)**: `montar.py --versao completa|rapida|curta` — mesma trilha, mesmos brutos, só muda
+  a lista de trechos musicais e de planos. Encurtar = escolher saltos de música em múltiplos de 8 compassos
+  (ex.: curta `0→tf(4)` + `tf(60)→tf(80)` + acorde final sob a vinheta = 1:27,9; rápida 1:58,8 com cortes de ½ compasso).
+  Sempre conferir com `montar.py tempo` que o breakdown e o início de cada trecho caem num corte.
