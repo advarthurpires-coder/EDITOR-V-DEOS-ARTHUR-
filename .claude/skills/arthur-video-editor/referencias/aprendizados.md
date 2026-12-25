@@ -93,3 +93,19 @@ Isto é a memória de longo prazo do editor: leia antes de editar, atualize depo
   Figma) não servem para o escritório → criadas `AberturaYoutube`/`EncerramentoYoutube` próprias.
 - `npx remotion still` falhou uma vez com `getaddrinfo ENOTFOUND remotion.media` (consulta de rede do Remotion) e funcionou
   na repetição: se ocorrer, repetir o comando.
+
+## 2026-12-25 — Convite de casamento "Quiet Luxury" (45 s, 4K, 9:16)
+- **Composição** `ConviteCasamento` (Remotion) + `projetos/remotion-base/scripts/convite_*`. O repositório é **público**:
+  fotos, nomes, local e QR ficam em `public/convite/` e em `<trabalho>/dados.json`, ambos fora do Git.
+- **Envelope 3D real**: Blender/Cycles instala por `pip install bpy` (PyPI liberado; Python 3.13). Sem GPU:
+  1080×1920, 10 amostras + OpenImageDenoise ≈ 11 s/quadro (4 núcleos); com motion blur ≈ 19 s → ligar só nos trechos rápidos.
+  Aba = objeto articulado + shape keys (curva/plano); cartão termina paralelo à câmera para emendar com o papel 2D.
+- **Escrita à mão sem deformar letra**: PNG com alfa = glifo da fonte real e R = distância geodésica percorrida dentro da
+  tinta (`skimage.graph.MCP_Geometric`); `feColorMatrix` faz o limiar por quadro. Muito mais natural que wipe.
+- **Ouro gravado**: mapa de altura (transformada de distância) + luz móvel, 60 quadros PNG; o relevo do papel é camada separada
+  e aparece antes do ouro.
+- **2.5D**: BiRefNet-portrait (release do `danielgatis/rembg` no GitHub, acessível) + `pymatting` para o primeiro plano;
+  fundo preenchido por difusão. Ampliação só Lanczos + acutância: nada de IA generativa em rosto.
+- **Trilha original offline**: piano Salamander via npm (`@audio-samples/piano-velocity*`) + cordas FluidR3 (`apt fluid-soundfont-gm`).
+- **QR**: ler o original com `zxing-cpp` (o detector do OpenCV falhou), redesenhar com o mesmo destino e reler no vídeo final.
+- Máscara orgânica de papel não deve atravessar rostos (fica estranho): sobre retrato, usar fusão simples.

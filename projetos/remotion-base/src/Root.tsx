@@ -6,6 +6,7 @@ import { ArthurShowcase } from "./ArthurShowcase";
 import { Vitrine } from "./composicoes/Vitrine";
 import { ReelsJuridico, PropsReelsJuridico } from "./composicoes/ReelsJuridico";
 import { TransicaoShader, PropsTransicaoShader } from "./componentes/TransicaoShader";
+import { ConviteCasamento, PropsConvite } from "./composicoes/ConviteCasamento";
 import { AberturaYoutube, EncerramentoYoutube } from "./composicoes/YoutubeAberturaEncerramento";
 
 const padraoTransicao: PropsTransicaoShader = {
@@ -23,9 +24,19 @@ const padraoReels: PropsReelsJuridico = {
   duracaoSegundos: 11,
 };
 
+// Textos-modelo; os reais vão em public/convite/props.json (fora do Git) via --props
+const metaEscrita = { w: 400, h: 200, px: 260, base: 150 };
+const padraoConvite: PropsConvite = {
+  abertura: "Uma história de amor\nmerece ser celebrada.", frases: ["Frase um", "Frase dois", "Frase três"], chamada: "COM MUITO AMOR, CONVIDAMOS VOCÊ",
+  celebrar: "Para celebrar o nosso casamento", data: ["01", "01", "2030"], horario: "Sábado, às 16h", local: "Local", alegria: "Será uma alegria!",
+  comoChegarLocal: "Local", comoChegarData: "Data · hora", instrucaoQr: "Aponte a câmera do celular\npara abrir a localização.", dataFinal: "01.01.2030",
+  escrita: { nome1: metaEscrita, nome2: metaEscrita, esperamos: metaEscrita, comochegar: metaEscrita },
+};
+
 export const RemotionRoot: React.FC = () => (
   <>
     {/* Composição original preservada: vinheta vertical 9:16 */}
+    <Composition id="ConviteCasamento" component={ConviteCasamento} durationInFrames={1350} fps={30} width={1080} height={1920} defaultProps={padraoConvite} />
     <Composition id="Vinheta" component={Vinheta} durationInFrames={120} fps={30} width={1080} height={1920} defaultProps={{ titulo: "Arthur Pires", subtitulo: "Advocacia" }} />
 
     {/* Demonstrações executáveis: hook, zoom, counters, barras, phone mockup, giant captions, glass/CTA */}
