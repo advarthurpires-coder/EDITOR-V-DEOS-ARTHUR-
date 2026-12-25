@@ -199,11 +199,11 @@ const LegendaFoto: React.FC<{ t: number; sai?: number; children: React.ReactNode
 
 // ───────────────────────── cenas (tempos globais em segundos) ─────────────────────────
 const Cena1: React.FC<{ f: number; d: PropsConvite }> = ({ f, d }) => {
-  const z = interpolate(f, [0, 160], [1, 1.075], { easing: Easing.bezier(0.3, 0, 0.7, 1) });
+  const z = interpolate(f, [0, 160], [1, 1.075], { easing: Easing.bezier(0.3, 0, 0.7, 1) }); const sai = p(f, 4.35, 4.95, Easing.inOut(Easing.quad));
   return (
     <AbsoluteFill>
       <Papel f={f} zoom={1.02 * z} sombra={1.15} />
-      <AbsoluteFill style={{ alignItems: "center", transform: `scale(${mix(1, z, 1.35)})`, transformOrigin: "50% 45%" }}>
+      <AbsoluteFill style={{ alignItems: "center", transform: `scale(${mix(1, z, 1.35)})`, transformOrigin: "50% 45%", opacity: 1 - sai, filter: sai > 0 ? `blur(${sai * 9}px)` : undefined }}>
         <Monograma f={f} ini={0.45} tam={520} dur={2.3} style={{ marginTop: 500 }} />
         <Fio t={p(f, 1.9, 2.9)} w={240} style={{ marginTop: 26 }} />
         <div style={{ marginTop: 54 }}><Texto t={p(f, 2.0, 3.5)} tam={66} italico>{d.abertura.split("\n").map((l, i) => <div key={i}>{l}</div>)}</Texto></div>
@@ -217,7 +217,7 @@ const Cena2: React.FC<{ f: number; d: PropsConvite }> = ({ f, d }) => {
   return (
     <AbsoluteFill>
       {paper < 1 ? <Img src={a(`envelope/${String(q).padStart(4, "0")}.png`)} style={{ ...Cheio, filter: "url(#neutro)" }} /> : null}
-      <svg width={0} height={0} style={{ position: "absolute" }}><filter id="neutro" colorInterpolationFilters="sRGB"><feColorMatrix values=".985 0 0 0 0  0 1.005 0 0 0  0 0 1.055 0 0  0 0 0 1 0" /></filter></svg>
+      <svg width={0} height={0} style={{ position: "absolute" }}><filter id="neutro" colorInterpolationFilters="sRGB"><feColorMatrix values=".992 0 0 0 0  0 1.005 0 0 0  0 0 1.022 0 0  0 0 0 1 0" /></filter></svg>
       {paper > 0 ? <AbsoluteFill style={{ opacity: paper }}>
         <Papel f={f} zoom={1.03 * z} sombra={0.8} />
         <AbsoluteFill style={{ transform: `scale(${z})` }}>

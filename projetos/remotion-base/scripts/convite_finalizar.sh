@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # Render 4K em trechos retomáveis + versões WhatsApp/Stories. Uso: convite_finalizar.sh <pasta_trechos> <pasta_saida>
 set -euo pipefail; cd "$(dirname "$0")/.."; T=$1; O=$2; mkdir -p "$T" "$O"
-[ -d "$T/bundle" ] || npx remotion bundle src/index.ts --out-dir "$T/bundle" >/dev/null
-for i in $(seq 0 8); do a=$((i*150)); b=$((a+149)); f="$T/t$i.mp4"; [ -f "$f" ] && continue
-  npx remotion render "$T/bundle" ConviteCasamento "$T/p$i.mp4" --props=public/convite/props.json --frames=$a-$b --scale=2 --muted --crf=14 --x264-preset=fast --jpeg-quality=95 --color-space=bt709 --concurrency=4 --timeout=120000 --log=error
-  mv "$T/p$i.mp4" "$f"; echo "trecho $i ok"; done
+# sem esta variável o Remotion tenta baixar o Chrome de remotion.media (bloqueado)
+export REMOTION_BROWSER_EXECUTABLE=${REMOTION_BROWSER_EXECUTABLE:-$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)}
+node scripts/convite_render.mjs "$T"
 for i in $(seq 0 8); do echo "file '$T/t$i.mp4'"; done > "$T/l.txt"
 A=public/convite/trilha.wav; AAC="-c:a aac -b:a 256k -movflags +faststart -t 45"
 ffmpeg -v error -y -f concat -safe 0 -i "$T/l.txt" -i $A -map 0:v -map 1:a -c:v copy $AAC "$O/convite-4K.mp4"
